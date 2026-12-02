@@ -86,5 +86,12 @@
 "No reply - check TX/RX crossing, 3.3 V and baud": "Pas de réponse : vérifiez le croisement TX/RX, le 3,3 V et le débit",
 "Maker protocol: function 04, Float32, low byte first.": "Protocole du fabricant : fonction 04, Float32, octet de poids faible en premier.",
 "Starting point for other Modbus level transmitters.": "Point de départ pour d'autres transmetteurs de niveau Modbus.",
-"html:nows": "Ce navigateur ne peut pas ouvrir de ports série. Utilisez <b>Chrome</b> ou <b>Edge</b> sur ordinateur, ou l'<a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">application Windows</a>. Vous pouvez quand même essayer la démo."
+"html:nows": "Ce navigateur ne peut pas ouvrir de ports série. Utilisez <b>Chrome</b> ou <b>Edge</b> sur ordinateur, ou l'<a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">application Windows</a>. Vous pouvez quand même essayer la démo.",
+"Shop ↗": "Boutique ↗",
+"80 GHz radar level sensor kit": "Kit capteur de niveau radar 80 GHz",
+"Prices, versions and shipping are on the Kymopsis store. Volume or custom firmware: B2B.": "Prix, versions et livraison sur la boutique Kymopsis. Volumes ou firmware sur mesure : B2B.",
+"View the product ↗": "Voir le produit ↗",
+"Shop: kymopsis.com": "Boutique: kymopsis.com",
+"Blog": "Blog",
+"Contact": "Contact"
 }

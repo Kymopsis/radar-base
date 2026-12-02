@@ -152,8 +152,10 @@
  "mq.st.wifi": "Attend le Wi-Fi domestique, puis se connecte à {host}.",
  "mq.t": "Maison connectée (MQTT)",
  "mq.user": "Nom d'utilisateur",
+ "nav.guides": "Guides",
  "nav.home": "Accueil",
  "nav.scen": "Scénarios",
+ "nav.shop": "Boutique ↗",
  "o.cloud": "Nuage de points",
  "o.cloud.d": "Détections brutes, pour le réglage uniquement",
  "o.trk": "Suivi des personnes",
@@ -238,6 +240,5 @@
  "wf.scan": "Rechercher",
  "wf.scanning": "Recherche…",
  "wf.t": "Wi-Fi domestique",
- "wf.trying": "Tentative de connexion à {ssid}…",
- "nav.guides": "Guides"
+ "wf.trying": "Tentative de connexion à {ssid}…"
 }

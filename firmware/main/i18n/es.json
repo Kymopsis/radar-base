@@ -152,8 +152,10 @@
  "mq.st.wifi": "Espera al Wi-Fi de casa y luego se conecta a {host}.",
  "mq.t": "Hogar inteligente (MQTT)",
  "mq.user": "Usuario",
+ "nav.guides": "Guías",
  "nav.home": "Inicio",
  "nav.scen": "Escenarios",
+ "nav.shop": "Tienda ↗",
  "o.cloud": "Nube de puntos",
  "o.cloud.d": "Detecciones sin procesar, solo para ajustes",
  "o.trk": "Seguimiento de personas",
@@ -238,6 +240,5 @@
  "wf.scan": "Buscar",
  "wf.scanning": "Buscando…",
  "wf.t": "Wi-Fi doméstico",
- "wf.trying": "Intentando conectar con {ssid}…",
- "nav.guides": "Guías"
+ "wf.trying": "Intentando conectar con {ssid}…"
 }

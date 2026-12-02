@@ -86,5 +86,12 @@
 "No reply - check TX/RX crossing, 3.3 V and baud": "沒有回應：檢查 TX/RX 交叉、3.3 V 和鮑率",
 "Maker protocol: function 04, Float32, low byte first.": "原廠協定：功能碼 04，Float32，低位元組在前。",
 "Starting point for other Modbus level transmitters.": "其他 Modbus 液位傳送器的起點設定。",
-"html:nows": "這個瀏覽器無法開啟序列埠。請使用桌面版 <b>Chrome</b> 或 <b>Edge</b>，或 <a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">Windows 應用程式</a>。仍可試用示範資料。"
+"html:nows": "這個瀏覽器無法開啟序列埠。請使用桌面版 <b>Chrome</b> 或 <b>Edge</b>，或 <a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">Windows 應用程式</a>。仍可試用示範資料。",
+"Shop ↗": "商城 ↗",
+"80 GHz radar level sensor kit": "80 GHz 雷達液位計套件",
+"Prices, versions and shipping are on the Kymopsis store. Volume or custom firmware: B2B.": "價格、版本與運費請見 Kymopsis 商城。大量採購或客製韌體：B2B。",
+"View the product ↗": "查看商品 ↗",
+"Shop: kymopsis.com": "商城: kymopsis.com",
+"Blog": "部落格",
+"Contact": "聯絡我們"
 }

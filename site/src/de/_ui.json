@@ -16,5 +16,12 @@
   "contents": "Inhalt",
   "sec.level": "80-GHz-Füllstandssensor",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "Füllstandssensor"
+  "group.Level sensor": "Füllstandssensor",
+  "shop": "Shop",
+  "buy.level": "80-GHz-Radar-Füllstandssensor-Kit",
+  "buy.base": "60-GHz-Radar-Base-Entwicklungskit",
+  "buy.text": "Preise, Versionen und Versand im Kymopsis-Shop. Stückzahlen oder eigene Firmware: B2B.",
+  "buy.cta": "Zum Produkt",
+  "f.blog": "Blog",
+  "f.contact": "Kontakt"
 }

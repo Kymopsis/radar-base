@@ -152,8 +152,10 @@
  "mq.st.wifi": "홈 Wi-Fi 연결 후 {host}에 연결합니다.",
  "mq.t": "스마트 홈(MQTT)",
  "mq.user": "사용자 이름",
+ "nav.guides": "가이드",
  "nav.home": "홈",
  "nav.scen": "시나리오",
+ "nav.shop": "스토어 ↗",
  "o.cloud": "포인트 클라우드",
  "o.cloud.d": "원시 감지 점, 튜닝용",
  "o.trk": "사람 추적",
@@ -238,6 +240,5 @@
  "wf.scan": "검색",
  "wf.scanning": "검색 중…",
  "wf.t": "집 Wi-Fi",
- "wf.trying": "{ssid}에 연결을 시도하는 중…",
- "nav.guides": "가이드"
+ "wf.trying": "{ssid}에 연결을 시도하는 중…"
 }

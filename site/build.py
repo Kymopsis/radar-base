@@ -25,6 +25,14 @@ ORDER = ["index", "level-sensor", "level-tool", "getting-started", "usb", "wifi"
          "raw-data", "json-api", "devkit-flashing", "downloads", "faq"]
 SECTION = {"Level sensor": "sec.level", "Start": "sec.base"}   # product heading shown above the first group of each product
 SITE = "https://radar.kymopsis.com"
+STORE = "https://kymopsis.com"
+PRODUCT = {"level": "/product/80-ghz-radar-level-sensor-development-kit/",
+           "base": "/product/60ghz-ceiling-presence-radar-development-kit/"}
+
+
+def store(path, medium, campaign):
+    """Link back to the store; utm_source=radar-tool so store analytics can count tool-site visits."""
+    return f"{STORE}{path}?utm_source=radar-tool&amp;utm_medium={medium}&amp;utm_campaign={campaign}"
 UI = json.loads((HERE / "ui.json").read_text(encoding="utf-8"))   # site chrome strings (en, zh-CN)
 for _p in SRC.glob("*/_ui.json"):                                  # per-language overrides from translators
     UI.setdefault(_p.parent.name, {}).update(json.loads(_p.read_text(encoding="utf-8")))
@@ -148,6 +156,9 @@ def page_html(lang, page, langs_built, root=False):
     base = '<base href="/en/">' if root else ""
     redirect = ROOT_REDIRECT % json.dumps(langs_built) if root else ""
     desc = html.escape(meta.get("description", u["desc"]))
+    kind = "level" if meta.get("group") == "Level sensor" else ("base" if page != "index" else "")
+    buy = (f'<div class="buy"><div><b>{html.escape(u["buy." + kind])}</b><span>{html.escape(u["buy.text"])}</span></div>'
+           f'<a class="btn pri" href="{store(PRODUCT[kind], "cta", page)}">{html.escape(u["buy.cta"])} ↗</a></div>') if kind else ""
     tnav = (f'<nav class="tnav"><a href="index.html"{" class=on" if page == "index" else ""}>{html.escape(u["nav.guides"])}</a>'
             f'<a href="/app/">{html.escape(u["nav.app"])}</a><a href="/level/">{html.escape(u["nav.level"])}</a></nav>')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -157,12 +168,12 @@ def page_html(lang, page, langs_built, root=False):
 {alts}
 </head><body>
 <header class="top"><div class="in"><a class="brand" href="index.html"><img src="../logo.svg" alt="Kymopsis"><span>{html.escape(u['brand'])}</span></a>
-{tnav}<div class="sp"></div>
+{tnav}<div class="sp"></div><a class="btn shop" href="{store("/", "header", page)}">{html.escape(u["shop"])} ↗</a>
 <select class="lang" aria-label="Language" onchange="try{{localStorage.setItem('kym.lang',this.value)}}catch(e){{}}location.href='../'+this.value+'/{page}.html'">{opts}</select></div></header>
 <div class="wrap"><button class="tocbtn" type="button" onclick="document.body.classList.toggle('tocopen')">{html.escape(u['contents'])}</button>
 <nav class="side"><a href="index.html"{' class=on' if page == 'index' else ''}>{html.escape(u['overview'])}</a>{nav}</nav>
-<main>{note}{md(body)}</main></div>
-<footer><span>© Kymopsis</span><span>{html.escape(u['no_cloud'])}</span><a href="https://kymopsis.com/?utm_source=radar-site&amp;utm_medium=footer">kymopsis.com</a><a href="https://kymopsis.com/b2b/?utm_source=radar-site&amp;utm_medium=footer">B2B</a></footer>
+<main>{note}{md(body)}{buy}</main></div>
+<footer><span>© Kymopsis</span><span>{html.escape(u['no_cloud'])}</span><a href="{store("/", "footer", page)}">{html.escape(u['shop'])}: kymopsis.com</a><a href="{store("/blog/", "footer", page)}">{html.escape(u['f.blog'])}</a><a href="{store("/contact/", "footer", page)}">{html.escape(u['f.contact'])}</a><a href="{store("/b2b/", "footer", page)}">B2B</a></footer>
 </body></html>"""
 
 

@@ -16,5 +16,12 @@
   "contents": "목차",
   "sec.level": "80 GHz 레벨 센서",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "레벨 센서"
+  "group.Level sensor": "레벨 센서",
+  "shop": "스토어",
+  "buy.level": "80 GHz 레이더 레벨 센서 키트",
+  "buy.base": "60 GHz Radar Base 개발 키트",
+  "buy.text": "가격, 버전, 배송은 Kymopsis 스토어에서 확인하세요. 대량 또는 맞춤 펌웨어: B2B.",
+  "buy.cta": "제품 보기",
+  "f.blog": "블로그",
+  "f.contact": "문의"
 }

@@ -16,5 +16,12 @@
   "contents": "目次",
   "sec.level": "80 GHz レベル計",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "レベル計"
+  "group.Level sensor": "レベル計",
+  "shop": "ストア",
+  "buy.level": "80 GHz レーダーレベル計キット",
+  "buy.base": "60 GHz Radar Base 開発キット",
+  "buy.text": "価格、バージョン、送料は Kymopsis ストアで。量産やカスタムファームウェアは B2B へ。",
+  "buy.cta": "製品を見る",
+  "f.blog": "ブログ",
+  "f.contact": "お問い合わせ"
 }

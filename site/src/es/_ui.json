@@ -16,5 +16,12 @@
   "contents": "Contenido",
   "sec.level": "Sensor de nivel 80 GHz",
   "sec.base": "Radar Base 60 GHz",
-  "group.Level sensor": "Sensor de nivel"
+  "group.Level sensor": "Sensor de nivel",
+  "shop": "Tienda",
+  "buy.level": "Kit de sensor de nivel por radar de 80 GHz",
+  "buy.base": "Kit de desarrollo Radar Base de 60 GHz",
+  "buy.text": "Precios, versiones y envío en la tienda Kymopsis. Volumen o firmware a medida: B2B.",
+  "buy.cta": "Ver el producto",
+  "f.blog": "Blog",
+  "f.contact": "Contacto"
 }
