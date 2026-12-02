@@ -7,7 +7,7 @@ group: Develop
 
 ## 펌웨어
 
-가장 쉬운 방법은 [홈](app)의 **펌웨어 설치** 버튼입니다(데스크톱의 Chrome 또는 Edge, 보드는 USB 연결). 같은 파일은 GitHub에도 있습니다: [Radar Base 릴리스](https://github.com/Kymopsis/radar-base/releases).
+가장 쉬운 방법은 [웹 앱](app)의 **펌웨어 설치** 버튼입니다(데스크톱의 Chrome 또는 Edge, 보드는 USB 연결). 같은 파일은 GitHub에도 있습니다: [Radar Base 릴리스](https://github.com/Kymopsis/radar-base/releases).
 펌웨어 0.9.2 이상에는 레이더 앱(3D 재실 감지, 호흡 및 심박수)이 포함되어 있습니다.
 
 ## Windows용 Radar Studio

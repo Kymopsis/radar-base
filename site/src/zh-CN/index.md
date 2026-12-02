@@ -1,40 +1,49 @@
 ---
-title: Kymopsis Radar Base
+title: 雷达指南与浏览器工具
 nav: 概览
+description: Kymopsis 雷达开发套件的指南和浏览器工具：60 GHz Radar Base 与 80 GHz 雷达液位计。在浏览器里运行，不用云端。
 ---
-# Radar Base
+# 雷达指南与浏览器工具
+
+Kymopsis 雷达开发套件的上手指南和浏览器工具：**80 GHz 雷达液位计**和 **60 GHz Radar Base**（人体存在、手势、呼吸）。一切都在你的浏览器或你自己的网络里运行。
+
+## 浏览器工具
+
+[[cards]]
+- **液位计工具** | 通过 UART 或 RS-485 Modbus 读取 80 GHz 液位计的距离、回波曲线和设置。 | /level/
+- **Radar Base 网页应用** | 通过 USB 连接 60 GHz Radar Base，一键安装开源固件，查看实时结果。 | /app/
+[[/cards]]
+
+> 两个工具都用 Web Serial：需要桌面版 Chrome 或 Edge。手机上可以阅读这些指南，或通过 Wi-Fi 打开 Radar Base 开发板。
+
+## 80 GHz 雷达液位计
+
+76–81 GHz FMCW 雷达，非接触测量储罐、料仓、集水坑和井里的液体或固体料位，盲区 6 cm。液位固件是固定的；套件用于封闭储罐和容器内的液位测量。
+
+- **20 m 套件**：雷达板 + 透镜天线罩，我们实测 ±2 mm，3.3 V UART（附 USB 转 TTL 模块）。
+- **60 m 整机**：大透镜装在带显示屏的金属外壳里，±4 mm，RS-485 Modbus RTU 和 4–20 mA。
+- **60 m 开发者套件**：同样的雷达板和大透镜，外壳自己 3D 打印。3.3 V UART。
+
+[[cards]]
+- **液位计指南** | 选哪个版本、UART 和 RS-485 接线、包装内容。 | level-sensor
+- **使用液位计工具** | 连接、设置量程、学习虚假回波、读取 Modbus、导出 CSV。 | level-tool
+[[/cards]]
+
+## 60 GHz Radar Base
 
 Radar Base 把 60 GHz 毫米波雷达模块连接到你的电脑、手机和智能家居。
 雷达工作由雷达自己的芯片完成；Radar Base 把雷达应用加载进去，把结果转成一种简单的 JSON 格式，并通过 USB 和 Wi-Fi 提供出来。
 
 [[cards]]
-- **运行现成的雷达应用** | 3D 人员位置、跌倒检测、呼吸和心率。无需编程。 | getting-started
-- **通过 USB 在浏览器中使用** | 插上线，在 Chrome 或 Edge 中打开本站即可。无需 Wi-Fi。 | usb
+- **快速上手** | 大约 15 分钟从开箱到实时结果：人体存在、手势、呼吸（实验性，非医疗用途）。 | getting-started
+- **通过 USB 在浏览器中使用** | 插上线，在 Chrome 或 Edge 中打开网页应用即可。无需 Wi-Fi。 | usb
 - **接入家庭 Wi-Fi** | 在家里用任何手机或电脑访问 http://kymradar.local。 | wifi
+- **Home Assistant 和 ESPHome** | MQTT 自动发现，或使用 ESPHome 组件。 | home-assistant
 - **开发自己的集成** | 在任何程序中通过 USB 或 WebSocket 以 JSON 读取结果。 | json-api
+- **下载** | Windows 版 Radar Studio、开源固件、源代码。 | downloads
 [[/cards]]
 
-## 已测试的硬件
-
-| 硬件 | 状态 |
-|---|---|
-| Kymopsis Radar Base 开发套件 | 已测试。开箱即用；已含板型配置 |
-| Kymopsis DIY 方案：ESP32-S3 开发板与载板上的 60 GHz 雷达模块，按[入门](getting-started)接线 | 已测试。开箱即用；已含板型配置 |
-| 其他开发板和雷达模块 | 未测试。请自行核对引脚分配和板型配置；应用随后会显示“未知板型，角度未校准” |
-
-## 开放版与开发套件版
-
-| 功能 | 开放固件 | 开发套件固件 |
-|---|---|---|
-| 从雷达内存运行雷达应用，实时视图 | 是 | 是 |
-| 通过 USB 和 Wi-Fi 输出 JSON，11 种语言的网页应用 | 是 | 是 |
-| 家庭 Wi-Fi、热点回退、Home Assistant（MQTT） | 是 | 是 |
-| 原始数据流、设置与自检 | 是 | 是 |
-| 把应用写入雷达自身的闪存，并带备份 | - | 是 |
-| 批量写入：PASS / FAIL、计数器、CSV 日志 | - | 是 |
-| 出厂设置板型配置 | - | 是 |
-
-## 整体结构
+### 整体结构
 
 [[diagram]]
 
@@ -46,15 +55,32 @@ Radar Base 把 60 GHz 毫米波雷达模块连接到你的电脑、手机和智�
 | 你自己的代码 | 通过 USB 或 WebSocket 读取 JSON 结果 |
 | 智能家居 | 通过 MQTT 接入 Home Assistant（自动发现），ESPHome 组件 |
 
-## 连接方式
+### 已测试的硬件
 
-| 方式 | 适用场景 | 指南 |
+| 硬件 | 状态 |
+|---|---|
+| Kymopsis Radar Base 开发套件 | 已测试。开箱即用；已含板型配置 |
+| Kymopsis DIY 方案：ESP32-S3 开发板与载板上的 60 GHz 雷达模块，按[入门](getting-started)接线 | 已测试。开箱即用；已含板型配置 |
+| 其他开发板和雷达模块 | 未测试。请自行核对引脚分配和板型配置；应用随后会显示“未知板型，角度未校准” |
+
+### 开放版与开发套件版
+
+| 功能 | 开放固件 | 开发套件固件 |
 |---|---|---|
-| USB | 初次体验、开发。随处可用，无需网络 | [浏览器中使用 USB](usb) |
-| 家庭 Wi-Fi | 在家里用手机和电脑日常使用 | [家庭 Wi-Fi](wifi) |
-| 热点 | 首次设置，或连不上家庭网络时 | [热点备用](hotspot) |
-| Home Assistant | 自动化：灯光、提醒、仪表盘 | [Home Assistant](home-assistant) |
+| 从雷达内存运行雷达应用，实时视图 | 是 | 是 |
+| 通过 USB 和 Wi-Fi 输出 JSON，11 种语言的网页应用 | 是 | 是 |
+| 家庭 Wi-Fi、热点回退、Home Assistant（MQTT） | 是 | 是 |
+| 原始数据流、设置与自检 | 是 | 是 |
+| 把应用写入雷达自身的闪存，并带备份 | - | 是 |
+| 批量写入：PASS / FAIL、计数器、CSV 日志 | - | 是 |
+| 出厂设置板型配置 | - | 是 |
 
-Radar Base 永远不需要云端账号。你的雷达数据只留在自己的设备上。
+## 购买硬件
 
-批量采购、预刷固件模块或定制固件： [Kymopsis B2B](https://kymopsis.com/b2b/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base)
+| 套件 | 在哪里 |
+|---|---|
+| 80 GHz 雷达液位计套件 | [产品页](https://kymopsis.com/product/80-ghz-radar-level-sensor-development-kit/?utm_source=radar-site&utm_medium=docs&utm_campaign=level) |
+| 60 GHz Radar Base 开发套件 | [产品页](https://kymopsis.com/product/60ghz-ceiling-presence-radar-development-kit/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base) |
+| 批量、预烧录模块或定制固件 | [Kymopsis B2B](https://kymopsis.com/b2b/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base) |
+
+这些工具都不需要云账号。你的雷达数据只留在你自己的设备上。

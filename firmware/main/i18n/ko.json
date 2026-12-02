@@ -238,5 +238,6 @@
  "wf.scan": "검색",
  "wf.scanning": "검색 중…",
  "wf.t": "집 Wi-Fi",
- "wf.trying": "{ssid}에 연결을 시도하는 중…"
+ "wf.trying": "{ssid}에 연결을 시도하는 중…",
+ "nav.guides": "가이드"
 }

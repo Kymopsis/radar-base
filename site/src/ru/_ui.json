@@ -7,5 +7,14 @@
   "group.Connect": "Подключение",
   "group.Smart home": "Умный дом",
   "group.Develop": "Разработка",
-  "group.Help": "Помощь"
+  "group.Help": "Помощь",
+  "brand": "Радар: руководства и инструменты",
+  "desc": "Руководства и браузерные инструменты для отладочных комплектов радаров Kymopsis: 60 ГГц Radar Base и 80 ГГц радарный уровнемер. Без облака.",
+  "nav.guides": "Руководства",
+  "nav.app": "Приложение Radar Base",
+  "nav.level": "Инструмент уровнемера",
+  "contents": "Содержание",
+  "sec.level": "Уровнемер 80 ГГц",
+  "sec.base": "60 ГГц Radar Base",
+  "group.Level sensor": "Уровнемер"
 }

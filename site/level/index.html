@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>80 GHz Radar Level Sensor · Browser tool · Kymopsis</title>
+<meta name="description" content="Read and configure the Kymopsis 80 GHz radar level sensor in Chrome or Edge over USB: UART for the radar board, RS-485 Modbus RTU for the 60 m complete unit. No install.">
+<link rel="canonical" href="https://radar.kymopsis.com/level/">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root{--acc:#0aa5c8;--acc-d:#08809b;--ok:#1f9d55;--warn:#d97706;--err:#c0392b}
+.lv{max-width:1280px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.panel h2{font-size:15px;margin:0 0 10px;color:var(--head)}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.row label{color:var(--body)}
+input,select{font:inherit;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;background:#fff;color:var(--head);width:100%}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid #cbd5e1;background:#fff;color:var(--head);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.pri:hover{background:var(--acc-d)}
+button.danger{color:var(--err)}
+.tabs{display:flex;gap:4px;margin:0 0 10px}.tabs button{font-weight:500;background:var(--soft);border-color:var(--line);padding:6px 9px;flex:1;white-space:nowrap}
+.tabs button.on{background:#fff;border-color:var(--acc);color:var(--acc-d);font-weight:600}
+.tab{display:none}.tab.on{display:block}
+.hint{font-size:13px;color:var(--sub);margin:6px 0}
+.rb{font-size:12px;color:var(--sub);white-space:nowrap}
+.conn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.conn select{width:auto}
+.top .brand span{display:none}.top select.lang{width:auto;flex-shrink:0}.top .btn{white-space:nowrap}
+.status{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa5b1}
+.read{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:center}
+.big{font-size:56px;font-weight:650;color:var(--head);line-height:1;font-variant-numeric:tabular-nums}.big small{font-size:20px;color:var(--sub);font-weight:500;margin-left:6px}
+.stats{display:grid;grid-template-columns:auto auto auto auto;gap:4px 14px;font-size:14px}.stats b{color:var(--head);font-variant-numeric:tabular-nums}
+canvas{width:100%;display:block}
+#log{font:12px ui-monospace,Consolas,monospace;height:110px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;white-space:pre-wrap;color:var(--head)}
+.right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.warnbox{background:#fff7ed;border-left:3px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 12px;display:none}
+.lv>div{min-width:0}
+@media(max-width:980px){.lv{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:1fr}}
+@media(max-width:820px){.top .btn{display:none}}
+@media(max-width:520px){.row{grid-template-columns:104px minmax(0,1fr) auto}.big{font-size:44px}.stats{grid-template-columns:auto auto}.status{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="/" id="hbrand"><img src="../logo.svg" alt="Kymopsis"><span>80 GHz level sensor tool</span></a>
+  <nav class="tnav"><a href="/en/index.html" id="nguides">Guides</a><a href="/en/level-sensor.html" id="nlguide">Level sensor guide</a><a class="on" href="/level/">Level sensor tool</a></nav>
+  <div class="sp"></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="stxt">Not connected</span></div>
+  <a class="btn" href="https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest">Windows app</a>
+  <select class="lang" id="lang" aria-label="Language"></select>
+</div></header>
+
+<div class="lv">
+ <div>
+  <div class="warnbox" id="nows" data-ih="nows">This browser cannot open serial ports. Use desktop <b>Chrome</b> or <b>Edge</b>, or the <a href="https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest">Windows app</a>. You can still try the demo.</div>
+  <div class="panel">
+   <h2>Connection</h2>
+   <div class="row"><label>Interface</label><select id="iface"><option value="uart">UART · radar board (3.3 V TTL)</option><option value="mb">RS-485 · Modbus RTU</option></select><span></span></div>
+   <div class="row"><label>Baud rate</label><select id="baud"></select><span></span></div>
+   <div class="row mbonly"><label>Address</label><input id="mbaddr" type="number" min="1" max="247" value="1"><select id="parity" style="width:auto"><option value="none">8N1</option><option value="even">8E1</option><option value="odd">8O1</option></select></div>
+   <div class="conn" style="margin-top:10px"><button class="pri" id="cbtn">Connect…</button><button id="demo">Demo data</button></div>
+   <p class="hint" id="chint"></p>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+   <div class="tabs" id="tabs"><button data-t="t-meas" class="on uo">Measurement</button><button data-t="t-learn" class="uo">Learning</button><button data-t="t-dev" class="uo">Device</button><button data-t="t-mb">RS-485</button></div>
+
+   <div class="tab on" id="t-meas">
+    <div class="row"><label>Blind zone (m)</label><input id="blind" type="number" step="0.01" value="0.06"><span class="rb" id="rb-blind"></span></div>
+    <div class="row"><label>Max range (m)</label><input id="range" type="number" step="0.5" value="20"><span class="rb" id="rb-range"></span></div>
+    <button class="pri" style="width:100%" id="applyRange">Apply blind zone + range</button>
+    <p class="hint">A shorter max range gives a finer echo curve (0.04 m per bin up to 20 m, 0.16 m above).</p>
+    <div class="row"><label>Sensor offset (m)</label><input id="offset" type="number" step="0.001" value="0.06"><button id="setOffset">Set</button></div>
+    <div class="row"><label>Interval (ms)</label><input id="interval" type="number" min="100" step="100" value="500"><button id="setInterval">Set</button></div>
+    <div class="row"><label>Echo curve</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="stream" checked style="width:auto"> stream</label><span></span></div>
+    <button style="width:100%" id="readAll">Read all settings from device</button>
+   </div>
+
+   <div class="tab" id="t-learn">
+    <p class="hint">Record the empty or known-level vessel so fixed echoes (ladders, welds, inlets) are ignored.</p>
+    <div class="row"><label>Show</label><select id="curveMode"><option value="echo">Echo curve</option><option value="fake">False-echo curve</option></select><span></span></div>
+    <div class="row"><label>Learn</label><select id="learnMode"><option value="1">Whole range</option><option value="2">Region (start – end)</option><option value="3">Remaining region</option></select><span></span></div>
+    <div class="row"><label>Start (m)</label><input id="lstart" type="number" step="0.1" value="0.1" disabled><span></span></div>
+    <div class="row"><label>End (m)</label><input id="lend" type="number" step="0.1" value="20" disabled><span></span></div>
+    <button class="pri" style="width:100%" id="learn">Learn false echoes</button>
+    <div class="row" style="margin-top:10px"><label>Threshold</label><input id="thr" type="number" step="0.1" value="1"><button id="setThr">Set</button></div>
+   </div>
+
+   <div class="tab" id="t-dev">
+    <div class="row"><label>Device address</label><input id="addr" type="number" min="1" max="247" value="1"><button id="setAddr">Set</button></div>
+    <div class="row"><label>TX level (0x03)</label><input id="txl" type="number" min="1" max="14" value="14"><button id="setTx">Set</button></div>
+    <p class="hint" id="devinfo">Address: --  ·  TX level: --  ·  Signal: --</p>
+    <button style="width:100%" id="readSig">Read signal strength</button>
+    <div class="row" style="margin-top:12px"><label>Reset</label><select id="rmode"><option value="0">Factory reset (all)</option><option value="1">Reboot only</option><option value="2">Factory reset, keep learned echoes</option></select><button class="danger" id="reset">Run…</button></div>
+   </div>
+
+   <div class="tab" id="t-mb">
+    <p class="hint">Read a 60 m complete unit, or any Modbus RTU level transmitter, through a USB-to-RS-485 adapter. Wire A/B to the left pair of the signal terminal block; swap A and B if there is no reply.</p>
+    <div class="row"><label>Profile</label><select id="profile"></select><span></span></div>
+    <div class="row"><label>Function</label><select id="fn"><option value="3">03 holding registers</option><option value="4">04 input registers</option></select><span></span></div>
+    <div class="row"><label>Word order</label><select id="order"><option>ABCD</option><option>CDAB</option><option>BADC</option><option>DCBA</option></select><span></span></div>
+    <div class="row"><label>Poll every (ms)</label><input id="poll" type="number" min="100" step="100" value="1000"><span></span></div>
+    <div class="row"><label>Vessel height (m)</label><input id="vh" type="number" step="0.1" value="0"><span></span></div>
+    <p class="hint" id="pinfo"></p>
+    <details><summary class="hint" style="cursor:pointer">Custom registers (JSON)</summary>
+     <textarea id="pjson" style="width:100%;height:150px;font:12px ui-monospace,Consolas,monospace;border:1px solid #cbd5e1;border-radius:8px;padding:6px"></textarea>
+     <button id="pApply">Use these registers</button>
+    </details>
+    <p class="hint" id="mbcount">Replies: 0 OK, 0 failed</p>
+   </div>
+  </div>
+  <p class="hint" style="margin:12px 4px">Runs fully in your browser; nothing is uploaded. Development kit, not a certified level transmitter. <a href="https://github.com/Kymopsis/radar-level-sensor-gui">Docs &amp; datasheet</a> · <a href="mailto:support@kymopsis.com">support@kymopsis.com</a></p>
+ </div>
+
+ <div class="right">
+  <div class="panel read">
+   <div><div class="hint" style="margin:0 0 6px" id="cap">Distance</div><div class="big"><span id="dist">–.–––</span><small>m</small></div></div>
+   <div class="stats">
+    <span>Min</span><b id="sMin">--</b><span>Std dev</span><b id="sStd">--</b>
+    <span>Max</span><b id="sMax">--</b><span>Samples</span><b id="sN">0</b>
+    <span>Mean</span><b id="sMean">--</b><span class="mbonly">Level</span><b class="mbonly" id="lvl">--</b>
+    <span></span><span></span><span class="mbonly">Fill</span><b class="mbonly" id="fill">--</b>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:6px"><button id="csv">Export CSV</button><button id="clr">Clear</button></div>
+  </div>
+  <div class="panel uo-block" id="echoPanel"><h2 id="echoTitle">Echo curve</h2><canvas id="echo" height="300"></canvas></div>
+  <div class="panel"><h2>Distance trend</h2><canvas id="trend" height="180"></canvas></div>
+  <div id="log"></div>
+ </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const T={SET8:0x1100,SET32:0x1400,GET8:0x2100,GET32:0x2400,SETCURVE:0x3001,UPFAKE:0x3002,UPDIST:0x3004,UPECHO:0x3005};
+const A={RESET:1,ADDR:2,TX:3,WAVE:4,RANGE:5,OFFSET:6,INTERVAL:7,BLIND:8,SIGNAL:9,THR:10};
+const PROFILES=[
+ {name:"Kymopsis 60 m complete unit",note:"Maker protocol: function 04, Float32, low byte first.",function:4,byte_order:"DCBA",default_baud:9600,
+  points:[{key:"distance",label:"Distance",register:5475,type:"float32",unit:"m"},{key:"level",label:"Level",register:5471,type:"float32",unit:"m"},{key:"fill",label:"Fill",register:5473,type:"float32",unit:"%"}]},
+ {name:"Generic: distance float32 at 0 (fn 03)",note:"Starting point for other Modbus level transmitters.",function:3,byte_order:"ABCD",default_baud:9600,
+  points:[{key:"distance",label:"Distance",register:0,type:"float32",unit:"m"}]}];
+const REGS={uint16:1,int16:1,float32:2,uint32:2,int32:2};
+let port=null,reader=null,writer=null,running=false,demo=null,mbTimer=null,profile=JSON.parse(JSON.stringify(PROFILES[0]));
+let hist=[],rec=[],echo=[],fake=[],segE={},segF={},mbOk=0,mbFail=0,rxbuf=new Uint8Array(0),pending=null;
+let learn={on:false,pend:new Set(),pk:{},tok:0,retry:{}},regionStart=null,cand=null;
+
+function log(m){const d=new Date().toTimeString().slice(0,8);const l=$("log");l.textContent+=`[${d}] ${m}\n`;l.scrollTop=l.scrollHeight}
+function status(k,t){$("dot").style.background={idle:"#9aa5b1",ok:"var(--ok)",warn:"var(--warn)",err:"var(--err)"}[k];$("stxt").textContent=t}
+const isMB=()=>$("iface").value==="mb";
+
+/* ---------- TinyFrame (radar board UART) ---------- */
+function tfBuild(type,payload=new Uint8Array(0),addr=0){
+ const p=new Uint8Array(10+payload.length);let i=0;p[i++]=1;p[i++]=0;p[i++]=0;
+ const len=payload.length+1;p[i++]=len>>8;p[i++]=len&255;p[i++]=type>>8;p[i++]=type&255;
+ let h=1;for(let k=1;k<7;k++)h^=p[k];p[i++]=(~h)&255;p[i++]=addr&255;p.set(payload,i);i+=payload.length;
+ let b=addr&255;for(const x of payload)b^=x;p[i]=(~b)&255;return p}
+function tfParse(chunk,emit){
+ const n=new Uint8Array(rxbuf.length+chunk.length);n.set(rxbuf);n.set(chunk,rxbuf.length);let b=n,o=0;
+ if(b.length>4400){o=b.length-1100}
+ while(b.length-o>=10){
+  if(b[o]!==1){const j=b.indexOf(1,o+1);o=j<0?b.length:j;continue}
+  let h=1;for(let k=1;k<7;k++)h^=b[o+k];if(((~h)&255)!==b[o+7]){o++;continue}
+  const len=(b[o+3]<<8)|b[o+4],type=(b[o+5]<<8)|b[o+6];if(len<1||9+len>1100){o++;continue}
+  if(b.length-o<9+len)break;
+  const addr=b[o+8],pl=b.slice(o+9,o+8+len);let c=addr;for(const x of pl)c^=x;
+  if(((~c)&255)!==b[o+8+len]){o++;continue}
+  emit({type,addr,pl});o+=9+len}
+ rxbuf=b.slice(o)}
+const f32=v=>{const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,v,true);return new Uint8Array(d.buffer)};
+const u32=v=>{const d=new DataView(new ArrayBuffer(4));d.setUint32(0,v,true);return new Uint8Array(d.buffer)};
+const rf32=pl=>new DataView(pl.buffer,pl.byteOffset,4).getFloat32(0,true);
+
+async function send(bytes){
+ if(demo){demo.rx(bytes);return true}
+ if(writer){await writer.write(bytes);return true}
+ log("⚠ Connect first");return false}
+const set8=(a,v,m)=>send(tfBuild(T.SET8,new Uint8Array([v&255]),a)).then(ok=>ok&&log(m));
+const set32=(a,pl,m)=>send(tfBuild(T.SET32,pl,a)).then(ok=>ok&&log(m));
+const query=(t,a)=>send(tfBuild(t,new Uint8Array(0),a));
+
+function onFrame(f){
+ const {type,addr,pl}=f;
+ if(type===T.UPDIST){if(pl.length===4)addDist(rf32(pl));else if(pl.length===2)addDist(((pl[1]<<8)|pl[0])/1000)}
+ else if(type===T.UPECHO){if(!learn.on)curveSeg(pl,addr,segE,"echo")}
+ else if(type===T.UPFAKE)curveSeg(pl,addr,segF,"fake");
+ else if(type===T.GET8&&pl.length===1){if(addr===A.ADDR){$("addr").value=pl[0];dev.addr=pl[0];if(pending)pending.ok=true}if(addr===A.TX){$("txl").value=pl[0];dev.tx=pl[0]}devInfo()}
+ else if(type===T.GET32&&pl.length===4){
+  if(addr===A.INTERVAL){const v=new DataView(pl.buffer,pl.byteOffset,4).getUint32(0,true);$("interval").value=v}
+  else{const v=rf32(pl);if(addr===A.RANGE){$("range").value=v.toFixed(3);$("rb-range").textContent=L("device")+" "+v.toFixed(2)}
+   else if(addr===A.BLIND){$("blind").value=v.toFixed(3);$("rb-blind").textContent=L("device")+" "+v.toFixed(2)}
+   else if(addr===A.SIGNAL){dev.sig=(10*Math.log10(Math.max(v,1e-12))).toFixed(1)+" dB";devInfo()}
+   else if(addr===A.THR)$("thr").value=v.toFixed(3)}}
+ else if(type===T.SET8||type===T.SET32||type===T.SETCURVE){
+  if(pl.length===0){if(type===T.SETCURVE&&learn.on)learnAck(addr&127);else log(`✓ Accepted (0x${addr.toString(16).padStart(2,"0")})`)}
+  else if(pl.length===1&&(addr&128)){if(type===T.SETCURVE&&learn.on)endLearn("⚠ False-echo learning failed");else log(`⚠ Rejected 0x${(addr&127).toString(16)}, code ${pl[0]}`)}}}
+const dev={addr:"--",tx:"--",sig:"--"};
+function devInfo(){$("devinfo").textContent=`${L("Address")}: ${dev.addr}  ·  ${L("TX level")}: ${dev.tx}  ·  ${L("Signal")}: ${dev.sig}`}
+function curveSeg(pl,addr,cache,kind){
+ if(addr>1||pl.length%4)return;if(addr===0)for(const k in cache)delete cache[k];else if(!(0 in cache))return;
+ const dv=new DataView(pl.buffer,pl.byteOffset,pl.length),a=[];for(let i=0;i<pl.length;i+=4)a.push(dv.getFloat32(i,true));cache[addr]=a;
+ if(0 in cache&&1 in cache){const full=cache[0].concat(cache[1]);if(kind==="echo")echo=full;else fake=full;delete cache[0];delete cache[1];drawEcho()}}
+
+/* ---------- false-echo learning ---------- */
+const mpb=()=>(+$("range").value<=20?0.04:0.16);
+function curvePackets(c){const v=c.slice(0,512);while(v.length<512)v.push(0);const p=a=>{const u=new Uint8Array(1024),d=new DataView(u.buffer);a.forEach((x,i)=>d.setFloat32(4*i,x,true));return u};
+ return {0:tfBuild(T.SETCURVE,p(v.slice(0,256)),0),1:tfBuild(T.SETCURVE,p(v.slice(256)),1)}}
+function startLearn(){
+ if(!echo.length){log("⚠ No echo curve yet - turn on streaming and wait for one curve");return}
+ if(learn.on){log("⚠ Learning already running");return}
+ const mode=+$("learnMode").value,c=echo.slice(0,512).map(Number);cand=null;
+ if(mode>1){const a=+$("lstart").value,b=+$("lend").value;if(a>=b){log("⚠ Start must be smaller than end");return}
+  const i0=Math.max(0,Math.min(Math.floor(a/mpb()),511)),i1=Math.max(i0,Math.min(Math.floor(b/mpb())+1,511));for(let i=i0;i<=i1;i++)c[i]*=10;if(mode===2)cand=b;log(`Learning ${a} – ${b} m`)}
+ else{for(let i=0;i<c.length;i++)c[i]*=10;log("Learning the whole range")}
+ learn={on:true,pend:new Set([0,1]),pk:curvePackets(c),tok:learn.tok+1,retry:{0:0,1:0}};sendSeg(0)}
+function sendSeg(s){learn.wait=s;send(learn.pk[s]);const t=learn.tok;setTimeout(()=>learnTimeout(t),2500)}
+function learnAck(s){learn.pend.delete(s);if(s===0&&learn.pend.has(1)){const t=learn.tok;setTimeout(()=>{if(t===learn.tok&&learn.on)sendSeg(1)},100)}
+ if(!learn.pend.size){if(cand!==null)regionStart=cand;endLearn("✓ False-echo learning complete")}}
+function learnTimeout(t){if(t!==learn.tok||!learn.on)return;const s=learn.wait;
+ if(learn.pend.has(s)&&learn.retry[s]<2){learn.retry[s]++;learn.tok++;sendSeg(s);return}endLearn("⚠ No reply during learning")}
+function endLearn(m){learn.on=false;learn.tok++;cand=null;log(m)}
+
+/* ---------- Modbus RTU ---------- */
+function crc16(b){let c=0xffff;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c&1?(c>>1)^0xa001:c>>1}return c}
+function mbReq(sl,fn,start,cnt){const b=new Uint8Array(8);b[0]=sl;b[1]=fn;b[2]=start>>8;b[3]=start&255;b[4]=cnt>>8;b[5]=cnt&255;const c=crc16(b.slice(0,6));b[6]=c&255;b[7]=c>>8;return b}
+function dec(raw,type,order){
+ if(type==="uint16"||type==="int16"){const v=(raw[0]<<8)|raw[1];return type==="int16"&&v>32767?v-65536:v}
+ const be=new Uint8Array(4);for(let i=0;i<4;i++)be["ABCD".indexOf(order[i])]=raw[i];
+ const d=new DataView(be.buffer);return type==="float32"?d.getFloat32(0):type==="uint32"?d.getUint32(0):d.getInt32(0)}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0").toUpperCase()).join(" ");
+let mbRx=new Uint8Array(0),mbWait=null;
+function mbFeed(chunk){const n=new Uint8Array(mbRx.length+chunk.length);n.set(mbRx);n.set(chunk,mbRx.length);mbRx=n;if(mbWait&&mbRx.length>=mbWait.n){const r=mbRx.slice(0,mbWait.n);mbRx=new Uint8Array(0);const w=mbWait;mbWait=null;w.res(r)}
+ else if(mbWait&&mbRx.length>=5&&(mbRx[1]&0x80)){const r=mbRx.slice(0,5);mbRx=new Uint8Array(0);const w=mbWait;mbWait=null;w.res(r)}}
+function transact(req,n){
+ if(demo)return Promise.resolve(demo.mb(req));
+ mbRx=new Uint8Array(0);return new Promise(res=>{mbWait={n,res};writer.write(req);setTimeout(()=>{if(mbWait){mbWait=null;res(mbRx)}},400)})}
+let pollN=0;
+async function pollOnce(){
+ const pts=profile.points,lo=Math.min(...pts.map(p=>p.register)),hi=Math.max(...pts.map(p=>p.register+REGS[p.type]));
+ const sl=+$("mbaddr").value,fn=+$("fn").value,order=$("order").value,cnt=hi-lo;
+ if(cnt>32){throw new Error("Registers too far apart for one read")}
+ const req=mbReq(sl,fn,lo,cnt),r=await transact(req,5+2*cnt);
+ if(pollN++%10===0||r.length!==5+2*cnt)log(`TX ${hex(req)} | RX ${r.length?hex(r):"(none)"}`);
+ if(r.length>=5&&(r[1]&0x80))throw new Error(`Modbus exception 0x${r[2].toString(16)}`);
+ if(r.length!==5+2*cnt)throw new Error("No or short reply - check address, baud rate and A/B wiring");
+ if(crc16(r.slice(0,-2))!==(r[r.length-2]|(r[r.length-1]<<8)))throw new Error("CRC error");
+ const out={};for(const p of pts){const off=3+2*(p.register-lo);out[p.key]=dec(r.slice(off,off+4),p.type,order)*(p.scale||1)}return out}
+async function pollLoop(){if(!running)return;
+ try{const v=await pollOnce();mbOk++;let lv=v.level;const h=+$("vh").value;if(lv===undefined&&v.distance!==undefined&&h>0)lv=h-v.distance;
+  $("lvl").textContent=lv!==undefined?lv.toFixed(3)+" m":"--";$("fill").textContent=v.fill!==undefined?v.fill.toFixed(1)+" %":"--";
+  addDist(v.distance,[lv,v.fill]);status("ok",stConn)}
+ catch(e){mbFail++;log("⚠ "+e.message);status("warn","RS-485 · "+e.message)}
+ mbCount();mbTimer=setTimeout(pollLoop,Math.max(100,+$("poll").value))}
+
+/* ---------- demo devices ---------- */
+function makeDemo(){
+ const D={t:0,d:12.345};
+ D.rx=bytes=>{const save=rxbuf;rxbuf=new Uint8Array(0);const out=[];tfParse(bytes,f=>out.push(f));rxbuf=save;
+  for(const f of out){let ans=null;
+   if(f.type===T.GET8)ans=tfBuild(T.GET8,new Uint8Array([f.addr===A.ADDR?1:14]),f.addr);
+   else if(f.type===T.GET32){const m={[A.RANGE]:+$("range").value,[A.BLIND]:0.06,[A.SIGNAL]:Math.pow(10,4.8),[A.THR]:1};ans=f.addr===A.INTERVAL?tfBuild(T.GET32,u32(500),f.addr):(f.addr in m?tfBuild(T.GET32,f32(m[f.addr]),f.addr):null)}
+   else if(f.type===T.SET8||f.type===T.SET32||f.type===T.SETCURVE)ans=tfBuild(f.type,new Uint8Array(0),f.addr);
+   if(ans)setTimeout(()=>feed(ans),30)}};
+ D.tick=()=>{D.t++;const d=D.d+0.0012*Math.sin(D.t/3)+gauss()*0.0008;feed(tfBuild(T.UPDIST,f32(d)));
+  if($("stream").checked){const m=mpb(),c=d+0.06,s=28-20*Math.log10(Math.max(c,1)/10),p=new Float32Array(512);
+   for(let i=0;i<512;i++){const x=i*m;p[i]=Math.pow(10,(6+1.5*gauss())/10)+Math.pow(10,s/10)*Math.exp(-(((x-c)/(1.2*m))**2))+Math.pow(10,1.2)*Math.exp(-((x/(1.5*m))**2))}
+   const u=a=>new Uint8Array(a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength));
+   feed(tfBuild(T.UPECHO,u(p.subarray(0,256)),0));feed(tfBuild(T.UPECHO,u(p.subarray(256)),1))}};
+ D.mb=req=>{const sl=req[0],fn=req[1],start=(req[2]<<8)|req[3],cnt=(req[4]<<8)|req[5];D.t++;
+  const d=27.62-0.004*D.t+gauss()*0.0015,h=40,regs={5471:h-d,5473:100*(h-d)/h,5475:d};const data=[];
+  for(let r=start;r<start+cnt;){if(r in regs){const be=new Uint8Array(4);new DataView(be.buffer).setFloat32(0,regs[r]);const o="DCBA";for(let i=0;i<4;i++)data.push(be["ABCD".indexOf(o[i])]);r+=2}else{data.push(0,0);r++}}
+  const resp=new Uint8Array([sl,fn,2*cnt,...data.slice(0,2*cnt)]),c=crc16(resp);return new Uint8Array([...resp,c&255,c>>8])};
+ return D}
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function feed(b){tfParse(b,onFrame)}
+
+/* ---------- connection ---------- */
+let stConn="";
+function fillBaud(){const s=$("baud");s.innerHTML="";(isMB()?[9600,19200,38400,57600,115200]:[115200,921600,1000000,2000000]).forEach(b=>s.add(new Option(b,b)));
+ if(isMB())s.value=profile.default_baud||9600;
+ document.querySelectorAll(".mbonly").forEach(e=>e.style.display=isMB()?"":"none");
+ document.querySelectorAll(".uo").forEach(e=>e.disabled=isMB());$("echoPanel").style.display=isMB()?"none":"";
+ tab(isMB()?"t-mb":"t-meas");
+ $("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter at 3.3 V: TXD → RX0, RXD → TX0, GND → GND. 115200 baud.")}
+async function connect(){
+ if(running){return disconnect()}
+ if(!("serial" in navigator)){$("nows").style.display="block";return}
+ try{port=await navigator.serial.requestPort()}catch(e){return}
+ const baud=+$("baud").value;
+ try{await port.open({baudRate:baud,dataBits:8,stopBits:1,parity:isMB()?$("parity").value:"none",bufferSize:65536})}catch(e){log("⚠ "+e.message);status("err",L("Could not open the port"));return}
+ writer=port.writable.getWriter();running=true;clearHist();
+ stConn=(isMB()?"RS-485":"UART")+" · "+baud+(isMB()?" · addr "+$("mbaddr").value:"");
+ status(isMB()?"ok":"warn",stConn+(isMB()?"":" · "+L("waiting for reply")));$("cbtn").textContent=L("Disconnect");$("iface").disabled=true;$("demo").disabled=true;log("Connected @ "+baud);
+ readLoop();
+ if(isMB())pollLoop();else{setTimeout(()=>set8(A.WAVE,$("stream").checked?1:0,"Echo curve streaming "+($("stream").checked?"on":"off")),150);
+  setTimeout(()=>{pending={ok:false};query(T.GET8,A.ADDR);setTimeout(()=>{if(!running)return;if(pending.ok){status("ok",stConn);log("✓ Board answered")}else{status("warn",L("No reply - check TX/RX crossing, 3.3 V and baud"));log("⚠ No reply to the address query")}},1500)},700)}}
+async function readLoop(){
+ while(running&&port&&port.readable){reader=port.readable.getReader();
+  try{for(;;){const {value,done}=await reader.read();if(done)break;if(value){if(isMB())mbFeed(value);else feed(value)}}}
+  catch(e){if(running)log("⚠ "+e.message)}finally{reader.releaseLock()}}}
+async function disconnect(){running=false;clearTimeout(mbTimer);
+ if(demo){clearInterval(demo.iv);demo=null}
+ try{if(reader)await reader.cancel()}catch(e){}try{if(writer){writer.releaseLock();writer=null}}catch(e){}try{if(port)await port.close()}catch(e){}port=null;
+ $("cbtn").textContent=L("Connect…");$("demo").textContent=L("Demo data");$("iface").disabled=false;$("demo").disabled=false;$("cbtn").disabled=false;status("idle",L("Not connected"));log("Disconnected")}
+function startDemo(){
+ if(demo){return disconnect()}
+ demo=makeDemo();running=true;clearHist();stConn=(isMB()?"RS-485":"UART")+" · "+L("demo data");status("ok",stConn);$("demo").textContent=L("Stop demo");$("cbtn").disabled=true;$("iface").disabled=true;log("Demo data started");
+ if(isMB())pollLoop();else{demo.iv=setInterval(demo.tick,300);readAll()}}
+
+/* ---------- display ---------- */
+function clearHist(){hist=[];rec=[];$("dist").textContent="–.–––";["sMin","sMax","sMean","sStd"].forEach(i=>$(i).textContent="--");$("sN").textContent="0";drawTrend()}
+function addDist(d,extra){if(d===undefined||!isFinite(d))return;$("dist").textContent=d.toFixed(3);hist.push(d);if(hist.length>300)hist.shift();
+ rec.push([new Date().toISOString(),d.toFixed(4)].concat(extra?extra.map(x=>x===undefined?"":x.toFixed(4)):[]));
+ const n=hist.length,mean=hist.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(hist.reduce((a,b)=>a+(b-mean)**2,0)/n);
+ $("sMin").textContent=Math.min(...hist).toFixed(3)+" m";$("sMax").textContent=Math.max(...hist).toFixed(3)+" m";$("sMean").textContent=mean.toFixed(3)+" m";$("sStd").textContent=(sd*1000).toFixed(1)+" mm";$("sN").textContent=n;drawTrend()}
+function setupCanvas(c){const r=window.devicePixelRatio||1,w=c.clientWidth,h=+c.getAttribute("height");c.width=w*r;c.height=h*r;c.style.height=h+"px";const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);return {x,w,h}}
+function axes(g,x0,x1,y0,y1,xl,yl,fmtY){const {x,w,h}=g,L=62,R=14,Tp=8,B=32;x.clearRect(0,0,w,h);x.font="12px Inter,system-ui,sans-serif";x.strokeStyle="#e2e8f0";x.fillStyle="#64748b";x.lineWidth=1;
+ const span=x1-x0,raw=span/(w<500?5:10),mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ for(let v=Math.ceil(x0/st)*st;v<=x1+1e-9;v+=st){const X=L+(w-L-R)*(v-x0)/span;x.beginPath();x.moveTo(X,Tp);x.lineTo(X,h-B);x.stroke();x.textAlign="center";x.fillText(+v.toFixed(2),X,h-B+15)}
+ for(let i=0;i<=4;i++){const Y=Tp+(h-Tp-B)*i/4;x.beginPath();x.moveTo(L,Y);x.lineTo(w-R,Y);x.stroke();x.textAlign="right";x.fillText(fmtY(y1-(y1-y0)*i/4),L-6,Y+4)}
+ x.textAlign="center";x.fillText(xl,L+(w-L-R)/2,h-2);x.save();x.translate(10,Tp+(h-Tp-B)/2);x.rotate(-Math.PI/2);x.fillText(yl,0,0);x.restore();
+ return {px:v=>L+(w-L-R)*(v-x0)/(x1-x0),py:v=>Tp+(h-Tp-B)*(y1-v)/(y1-y0)}}
+function drawEcho(){const showFake=$("curveMode").value==="fake",data=showFake?fake:echo;$("echoTitle").textContent=L(showFake?"False-echo curve":"Echo curve");
+ const g=setupCanvas($("echo")),m=mpb(),xmax=512*m;
+ const y=data.map(v=>Math.max(0,10*Math.log10(Math.max(Math.abs(v),1e-30)))),ymax=Math.max(40,Math.ceil(((y.length?Math.max(...y):0)+8)/10)*10);
+ const s=axes(g,0,xmax,0,ymax,L("Distance (m)"),L("Amplitude (dB)"),v=>v.toFixed(0));if(!y.length)return;
+ const x=g.x;x.strokeStyle="#0aa5c8";x.lineWidth=1.6;x.beginPath();y.forEach((v,i)=>{const X=s.px(i*m),Y=s.py(v);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
+ if(!showFake){let i0=Math.floor(+$("blind").value/m)+3;if(regionStart!==null)i0=Math.max(i0,Math.ceil((regionStart+ +$("offset").value)/m));i0=Math.min(Math.max(0,i0),y.length-1);
+  let k=i0;for(let i=i0;i<y.length;i++)if(y[i]>y[k])k=i;const X=s.px(k*m),Y=s.py(y[k]);x.fillStyle="#c0392b";x.beginPath();x.arc(X,Y,4.5,0,7);x.fill();
+  const t=`Peak ${Math.max(0,k*m- +$("offset").value).toFixed(2)} m · ${y[k].toFixed(1)} dB`;x.font="12px Inter,system-ui,sans-serif";const tw=x.measureText(t).width+12,bx=Math.min(X+8,g.w-tw-14);
+  x.fillStyle="rgba(255,255,255,.95)";x.strokeStyle="#e2e8f0";x.fillRect(bx,Y-24,tw,20);x.strokeRect(bx,Y-24,tw,20);x.fillStyle="#0f172a";x.textAlign="left";x.fillText(t,bx+6,Y-10)}}
+function drawTrend(){const g=setupCanvas($("trend"));if(hist.length<2){axes(g,0,10,0,1,L("Sample"),L("Distance (m)"),v=>v.toFixed(2));return}
+ let lo=Math.min(...hist),hi=Math.max(...hist);const pad=Math.max((hi-lo)*0.15,0.001);lo-=pad;hi+=pad;
+ const s=axes(g,0,hist.length-1,lo,hi,L("Sample"),L("Distance (m)"),v=>v.toFixed(3)),x=g.x;x.strokeStyle="#08809b";x.lineWidth=1.6;x.beginPath();hist.forEach((v,i)=>{i?x.lineTo(s.px(i),s.py(v)):x.moveTo(s.px(i),s.py(v))});x.stroke()}
+function csv(){if(!rec.length){log("Nothing to export yet");return}const head=["time","distance_m","level_m","fill_pct"].slice(0,rec[0].length);
+ const b=new Blob([[head].concat(rec).map(r=>r.join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`radar-level-${Date.now()}.csv`;a.click()}
+function tab(id){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===id))}
+function readAll(){query(T.GET8,A.ADDR);query(T.GET8,A.TX);query(T.GET32,A.SIGNAL);query(T.GET32,A.BLIND);query(T.GET32,A.RANGE);query(T.GET32,A.INTERVAL);query(T.GET32,A.THR);log("Read all settings")}
+function showPinfo(){const p=profile;$("pinfo").textContent=L(p.note||"")+" "+L("Registers:")+" "+p.points.map(x=>`${x.label} @ ${x.register} (${x.type})`).join(", ");}
+function setProfile(p){profile=JSON.parse(JSON.stringify(p));$("fn").value=String(p.function||3);$("order").value=p.byte_order||"ABCD";
+ showPinfo();$("pjson").value=JSON.stringify(p,null,1);if(isMB())$("baud").value=p.default_baud||9600}
+
+/* ---------- languages: English built in, others from i18n/<code>.json (English text -> translation) ---------- */
+const LANGS={"en":"English","zh-CN":"简体中文","zh-TW":"繁體中文","ja":"日本語","ko":"한국어","de":"Deutsch","fr":"Français","es":"Español","pt":"Português","it":"Italiano","ru":"Русский"};
+let TR={},LANG="en";
+function L(s){return TR[s]??s}
+function mbCount(){$("mbcount").textContent=L("Replies: {ok} OK, {fail} failed").replace("{ok}",mbOk).replace("{fail}",mbFail)}
+function pickLang(){let s=null;try{s=localStorage.getItem("kym.lang")}catch(e){}if(s&&LANGS[s])return s;
+ for(const l of navigator.languages||[navigator.language]){if(/^zh/i.test(l))return /^zh-(TW|HK|MO|Hant)/i.test(l)?"zh-TW":"zh-CN";if(LANGS[l])return l;if(LANGS[l.split("-")[0]])return l.split("-")[0]}return "en"}
+function translateStatic(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,#log,#stxt,#dist,.stats b,#chint,#pinfo,#devinfo,#mbcount,#echoTitle,#cbtn,#demo,#profile,#baud,[data-ih]")?2:1});
+ for(let n;(n=w.nextNode());){if(n._en===undefined)n._en=n.nodeValue;const t=n._en.trim();if(t){const v=L(t);n.nodeValue=n._en.replace(t,v)}}
+ document.querySelectorAll("[data-ih]").forEach(e=>{if(e._en===undefined)e._en=e.innerHTML;e.innerHTML=TR["html:"+e.dataset.ih]||e._en})}
+async function setLang(code,save){
+ if(code!=="en"){try{const r=await fetch("i18n/"+code+".json");if(!r.ok)throw 0;TR=await r.json()}catch(e){TR={};code="en"}}else TR={};
+ LANG=code;if(save)try{localStorage.setItem("kym.lang",code)}catch(e){}
+ document.documentElement.lang=code;$("lang").value=code;
+ $("nguides").href="/"+code+"/index.html";$("nlguide").href="/"+code+"/level-sensor.html";
+ translateStatic();fillHints()}
+function fillHints(){$("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter at 3.3 V: TXD → RX0, RXD → TX0, GND → GND. 115200 baud.");
+ $("cbtn").textContent=L(running&&!demo?"Disconnect":"Connect…");$("demo").textContent=L(demo?"Stop demo":"Demo data");
+ if(!running)status("idle",L("Not connected"));else if(demo){stConn=(isMB()?"RS-485":"UART")+" · "+L("demo data");status("ok",stConn)}
+ devInfo();mbCount();showPinfo();drawEcho();drawTrend()}
+
+/* ---------- wiring ---------- */
+PROFILES.forEach((p,i)=>$("profile").add(new Option(p.name,i)));
+$("profile").onchange=()=>setProfile(PROFILES[+$("profile").value]);
+$("pApply").onclick=()=>{try{const p=JSON.parse($("pjson").value);if(!p.points||!p.points.length)throw new Error("points missing");setProfile(p);log("Custom registers loaded")}catch(e){log("⚠ "+e.message)}};
+$("iface").onchange=fillBaud;$("cbtn").onclick=connect;$("demo").onclick=startDemo;
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("applyRange").onclick=()=>{const lo=+$("blind").value,hi=+$("range").value;if(lo>=hi){log("⚠ Blind zone must be smaller than max range");return}set32(A.BLIND,f32(lo),`Blind zone → ${lo} m`);set32(A.RANGE,f32(hi),`Max range → ${hi} m`)};
+$("setOffset").onclick=()=>set32(A.OFFSET,f32(+$("offset").value),`Sensor offset → ${$("offset").value} m`);
+$("setInterval").onclick=()=>set32(A.INTERVAL,u32(Math.max(100,+$("interval").value)),`Interval → ${$("interval").value} ms`);
+$("stream").onchange=()=>{if(running&&!isMB())set8(A.WAVE,$("stream").checked?1:0,"Echo curve streaming "+($("stream").checked?"on":"off"))};
+$("readAll").onclick=readAll;$("readSig").onclick=()=>query(T.GET32,A.SIGNAL);
+$("setThr").onclick=()=>set32(A.THR,f32(+$("thr").value),`Threshold → ${$("thr").value}`);
+$("setAddr").onclick=()=>set8(A.ADDR,+$("addr").value,`Device address → ${$("addr").value}`);
+$("setTx").onclick=()=>set8(A.TX,+$("txl").value,`TX level → ${$("txl").value}`);
+$("reset").onclick=()=>{const o=$("rmode").selectedOptions[0];if(o.value!=="1"&&!demo&&!confirm(o.text+"?\nSettings on the board will be overwritten."))return;set8(A.RESET,+o.value,o.text+" sent")};
+$("learnMode").onchange=()=>{const r=$("learnMode").value!=="1";$("lstart").disabled=!r;$("lend").disabled=!r};
+$("learn").onclick=startLearn;$("curveMode").onchange=drawEcho;$("csv").onclick=csv;$("clr").onclick=clearHist;
+window.addEventListener("resize",()=>{drawEcho();drawTrend()});
+if(!("serial" in navigator))$("nows").style.display="block";
+for(const c in LANGS)$("lang").add(new Option(LANGS[c],c));$("lang").onchange=()=>setLang($("lang").value,1);
+setProfile(PROFILES[0]);fillBaud();drawEcho();drawTrend();log("Ready. Connect a USB adapter, or press Demo data.");
+setLang(pickLang()).then(()=>{if(location.hash==="#try")startDemo();if(location.hash==="#try-rs485"){$("iface").value="mb";fillBaud();$("vh").value=40;$("poll").value=200;startDemo()}});
+</script>
+</body>
+</html>

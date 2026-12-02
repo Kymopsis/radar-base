@@ -7,5 +7,14 @@
   "group.Connect": "接続",
   "group.Smart home": "スマートホーム",
   "group.Develop": "開発",
-  "group.Help": "ヘルプ"
+  "group.Help": "ヘルプ",
+  "brand": "レーダーガイドとツール",
+  "desc": "Kymopsis レーダー開発キットのガイドとブラウザツール：60 GHz Radar Base と 80 GHz レーダーレベル計。クラウド不要。",
+  "nav.guides": "ガイド",
+  "nav.app": "Radar Base アプリ",
+  "nav.level": "レベル計ツール",
+  "contents": "目次",
+  "sec.level": "80 GHz レベル計",
+  "sec.base": "60 GHz Radar Base",
+  "group.Level sensor": "レベル計"
 }

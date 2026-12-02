@@ -7,5 +7,14 @@
   "group.Connect": "連線",
   "group.Smart home": "智慧家庭",
   "group.Develop": "開發",
-  "group.Help": "說明"
+  "group.Help": "說明",
+  "brand": "雷達指南與工具",
+  "desc": "Kymopsis 雷達開發套件的指南與瀏覽器工具：60 GHz Radar Base 與 80 GHz 雷達液位計。不需要雲端。",
+  "nav.guides": "指南",
+  "nav.app": "Radar Base 應用程式",
+  "nav.level": "液位計工具",
+  "contents": "目錄",
+  "sec.level": "80 GHz 液位計",
+  "sec.base": "60 GHz Radar Base",
+  "group.Level sensor": "液位計"
 }

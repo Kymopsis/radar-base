@@ -97,6 +97,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <header class="top"><div class="in">
  <div class="brand" onclick="go('home')"><img src="/logo.svg" alt="Kymopsis"><span>Radar Base</span></div>
  <div class="sp"></div>
+ <a class="btn" id="hs-nav" href="/en/index.html" hidden data-i="nav.guides">Guides</a>
  <span class="chip" id="conn"><span class="dot" id="cdot"></span><span id="ctext" data-i="conn.wait">Connecting…</span></span>
  <button class="btn pri" id="usbbtn" hidden onclick="Link.open()" data-i="usb.connect">Connect USB</button>
  <select class="lang" id="lang" aria-label="Language"></select>
@@ -117,7 +118,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
     <span><span class="tt" data-i="hs.net">Open on my network</span><span class="dd" data-i="hs.net.d">Board already on your Wi-Fi? Open its own page at kymradar.local.</span></span></a>
   </div>
   <p class="note" data-i="hs.note">USB needs Chrome or Edge on a desktop computer. On phones and other browsers, use the board over Wi-Fi.</p>
-  <a class="guides" id="hs-guides" href="en/index.html"><span data-i="hs.guides">Guides: setup, Home Assistant, ESPHome, JSON</span> ›</a>
+  <a class="guides" id="hs-guides" href="/en/index.html"><span data-i="hs.guides">Guides: setup, Home Assistant, ESPHome, JSON</span> ›</a>
   <div class="hfoot"><a id="hs-prod" href="https://kymopsis.com/product/60ghz-ceiling-presence-radar-development-kit/?utm_source=radar-site&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.product">Get a Radar Base dev kit</a><a href="https://kymopsis.com/b2b/?utm_source=radar-site&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.b2b">Volume and custom firmware: Kymopsis B2B</a><span data-i="hs.nocloud">No cloud: everything runs on your board and your network.</span><span data-i="foot.med">Wellness use only, not a medical device.</span></div>
  </div>
  <div id="board-home">
@@ -321,7 +322,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
    <div class="acts"><button class="btn pri" onclick="wifiJoin()" data-i="wf.join">Connect</button><button class="btn" onclick="wifiForget()" data-i="wf.forget">Forget network</button></div>
    <p class="help" data-i="wf.help">Once connected, open http://kymradar.local (or the address shown above) from any device on the same Wi-Fi. The Radar Base hotspot only turns on when no home network is saved or it cannot be reached.</p></div>
   <div>
-   <div class="card pad"><h2 data-i="lang.t">Language</h2><div class="fld"><select class="inp" id="lang2" onchange="setLang(this.value)"></select></div></div>
+   <div class="card pad"><h2 data-i="lang.t">Language</h2><div class="fld"><select class="inp" id="lang2" onchange="setLang(this.value,1)"></select></div></div>
    <div class="card pad"><h2 data-i="mq.t">Smart home (MQTT)</h2><p data-i="mq.d">Send results to your own MQTT broker, for example the Mosquitto add-on in Home Assistant. Radar Base appears in Home Assistant by itself.</p><p id="mq-st" style="color:var(--head)">–</p>
     <div class="frow" style="grid-template-columns:2fr 1fr"><div class="fld"><label data-i="mq.host">Broker address</label><input class="inp" id="mq-host" placeholder="homeassistant.local" autocomplete="off"></div>
      <div class="fld"><label data-i="mq.port">Port</label><input class="inp" id="mq-port" type="number" value="1883"></div></div>
@@ -376,13 +377,13 @@ Object.assign(EN,{'conn.wait':'Connecting…','conn.live':'Connected','conn.off'
  'wf.scanning':'Scanning…','wf.other':'Other network…','wf.joining':'Joining… this page may move to the new address','wf.forget.q':'Forget the saved home network? The hotspot will turn on.',
  'fi.del':'Delete','fi.del.q':'Delete {f}?','fi.space':'{u} MB of {t} MB used','dev.fw':'Firmware','dev.build':'Edition','dev.open':'Open','dev.devkit':'Dev kit','dev.addr':'Address',
  'dg.pins':'Wiring (ESP32 GPIO):',
- 'fw':'Firmware {v}','dev.board':'Board','board.unknown':'Unknown board, angles not calibrated','board.other':'Other board','bt.idle':'Ready','bt.waiting':'Connect a module','bt.flashing':'Writing\u2026','bt.swap':'Remove this module','bt.count':'{done} modules \u00b7 {pass} PASS \u00b7 {fail} FAIL \u00b7 last {s} s','mq.st.on':'Connected to {host}. Home Assistant discovery sent.','mq.st.try':'Connecting to {host}\u2026','mq.st.wifi':'Waits for the home Wi-Fi, then connects to {host}.','mq.st.off':'Off.','usb.connect':'Connect USB','usb.space':'Over USB, network names and passwords cannot contain spaces. Use Wi-Fi for those.','usb.nofiles':'Managing files needs Wi-Fi: open the app from Radar Base itself.','v.range':'Floor area shown (± from the radar)','v.range.side':'Distance shown','st.near':'Nearest person','leg.you':'Radar','leg.p':'Person','leg.trail':'Trail'});
+ 'fw':'Firmware {v}','dev.board':'Board','board.unknown':'Unknown board, angles not calibrated','board.other':'Other board','bt.idle':'Ready','bt.waiting':'Connect a module','bt.flashing':'Writing\u2026','bt.swap':'Remove this module','bt.count':'{done} modules \u00b7 {pass} PASS \u00b7 {fail} FAIL \u00b7 last {s} s','mq.st.on':'Connected to {host}. Home Assistant discovery sent.','mq.st.try':'Connecting to {host}\u2026','mq.st.wifi':'Waits for the home Wi-Fi, then connects to {host}.','mq.st.off':'Off.','usb.connect':'Connect USB','nav.guides':'Guides','usb.space':'Over USB, network names and passwords cannot contain spaces. Use Wi-Fi for those.','usb.nofiles':'Managing files needs Wi-Fi: open the app from Radar Base itself.','v.range':'Floor area shown (± from the radar)','v.range.side':'Distance shown','st.near':'Nearest person','leg.you':'Radar','leg.p':'Person','leg.trail':'Trail'});
 let T=EN,LANG='en';
 function t(k,v){let s=T[k]??EN[k]??k;if(v)for(const a in v)s=s.replace('{'+a+'}',v[a]);return s}
-function applyI18n(){document.querySelectorAll('[data-i]').forEach(e=>{const s=T[e.dataset.i];if(s!=null)e.innerHTML=s});document.documentElement.lang=LANG;const g=$('hs-guides');if(g)g.href=LANG+'/index.html';refresh()}
-async function setLang(code){
+function applyI18n(){document.querySelectorAll('[data-i]').forEach(e=>{const s=T[e.dataset.i];if(s!=null)e.innerHTML=s});document.documentElement.lang=LANG;const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';refresh()}
+async function setLang(code,save){ /* save=1 only for a manual pick, so the device language keeps deciding otherwise */
  if(code==='en'){T=EN}else{try{const r=await fetch('/i18n/'+code+'.json');T=Object.assign({},EN,await r.json())}catch(e){T=EN;code='en'}}
- LANG=code;try{localStorage.setItem('kym.lang',code)}catch(e){}$('lang').value=code;if($('lang2'))$('lang2').value=code;applyI18n()}
+ LANG=code;if(save)try{localStorage.setItem('kym.lang',code)}catch(e){}$('lang').value=code;if($('lang2'))$('lang2').value=code;applyI18n()}
 function pickLang(){let s=null;try{s=localStorage.getItem('kym.lang')}catch(e){}if(s&&LANGS[s])return s;
  for(const l of navigator.languages||[navigator.language]){if(/^zh/i.test(l))return /^zh-(TW|HK|MO|Hant)/i.test(l)?'zh-TW':'zh-CN';if(LANGS[l])return l;if(LANGS[l.split('-')[0]])return l.split('-')[0]}return 'en'}
 
@@ -460,7 +461,7 @@ function setupInstall(){if(!HOSTED||!INSTALL_READY)return;if(!('serial' in navig
  w.setAttribute('manifest','/firmware/manifest.json');b.parentNode.insertBefore(w,b);b.setAttribute('slot','activate');w.appendChild(b);
  const sc=document.createElement('script');sc.type='module';sc.src='https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module';document.head.appendChild(sc)}
 function hostedView(live){if(!HOSTED)return;setupInstall();$('hosted').hidden=live;$('board-home').hidden=!live;$('conn').hidden=!live;document.querySelectorAll('a[href="/tools"]').forEach(a=>a.hidden=true);
- const g=$('hs-guides');if(g)g.href=LANG+'/index.html'}
+ const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';const h=$('hs-nav');if(h){h.hidden=false;h.href='/'+LANG+'/index.html'}}
 Link.tf32=function(type,u32){return this.tf(type,u32)};
 Link.tfF=function(type,f){const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f,true);return this.tf(type,d.getUint32(0,true))};
 
@@ -687,7 +688,7 @@ function draw(){
 /* ---------- start ---------- */
 (async()=>{
  const sel=$('lang');for(const c in LANGS){const o=document.createElement('option');o.value=c;o.textContent=LANGS[c];sel.appendChild(o)}
- sel.onchange=()=>setLang(sel.value);
+ sel.onchange=()=>setLang(sel.value,1);
  $('lang2').innerHTML=sel.innerHTML;
  $('pga-sel').innerHTML=Array.from({length:21},(_,i)=>'<option>'+i*2+'</option>').join('');
  for(const e of document.querySelectorAll('#v-adc [data-k]'))e.addEventListener('change',()=>cfgSet(e.dataset.k,e.type==='checkbox'?(e.checked?1:0):e.value));

@@ -1,3 +1,20 @@
-{"open_app": "Abrir o app", "overview": "Visão geral", "no_cloud": "Sem nuvem. Seus dados de radar ficam nos seus dispositivos.",
- "fallback": "Esta página ainda não foi traduzida; mostrando a versão em inglês.",
- "group.Start": "Início", "group.Connect": "Conectar", "group.Smart home": "Casa inteligente", "group.Develop": "Desenvolver", "group.Help": "Ajuda"}
+{
+  "open_app": "Abrir o app",
+  "overview": "Visão geral",
+  "no_cloud": "Sem nuvem. Seus dados de radar ficam nos seus dispositivos.",
+  "fallback": "Esta página ainda não foi traduzida; mostrando a versão em inglês.",
+  "group.Start": "Início",
+  "group.Connect": "Conectar",
+  "group.Smart home": "Casa inteligente",
+  "group.Develop": "Desenvolver",
+  "group.Help": "Ajuda",
+  "brand": "Guias e ferramentas de radar",
+  "desc": "Guias e ferramentas de navegador para os kits de desenvolvimento de radar Kymopsis: Radar Base de 60 GHz e sensor de nível por radar de 80 GHz. Sem nuvem.",
+  "nav.guides": "Guias",
+  "nav.app": "App Radar Base",
+  "nav.level": "Ferramenta de nível",
+  "contents": "Conteúdo",
+  "sec.level": "Sensor de nível 80 GHz",
+  "sec.base": "Radar Base 60 GHz",
+  "group.Level sensor": "Sensor de nível"
+}

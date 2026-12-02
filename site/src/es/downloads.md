@@ -7,7 +7,7 @@ group: Develop
 
 ## Firmware
 
-Lo más fácil es el botón **Instalar firmware** de la [página de inicio](app) (Chrome o Edge en escritorio, placa por USB). Los mismos archivos están en GitHub: [versiones de Radar Base](https://github.com/Kymopsis/radar-base/releases).
+Lo más fácil es el botón **Instalar firmware** de la [app web](app) (Chrome o Edge en escritorio, placa por USB). Los mismos archivos están en GitHub: [versiones de Radar Base](https://github.com/Kymopsis/radar-base/releases).
 El firmware 0.9.2 y posteriores incluyen las apps de radar (presencia 3D; frecuencia respiratoria y cardíaca).
 
 ## Radar Studio para Windows
