@@ -152,8 +152,10 @@
  "mq.st.wifi": "Waits for the home Wi-Fi, then connects to {host}.",
  "mq.t": "Smart home (MQTT)",
  "mq.user": "User name",
+ "nav.guides": "Guides",
  "nav.home": "Home",
  "nav.scen": "Scenarios",
+ "nav.shop": "Shop ↗",
  "o.cloud": "Point cloud",
  "o.cloud.d": "Raw detections, for tuning only",
  "o.trk": "People tracking",
@@ -238,6 +240,5 @@
  "wf.scan": "Scan",
  "wf.scanning": "Scanning…",
  "wf.t": "Home Wi-Fi",
- "wf.trying": "Trying to join {ssid}…",
- "nav.guides": "Guides"
+ "wf.trying": "Trying to join {ssid}…"
 }

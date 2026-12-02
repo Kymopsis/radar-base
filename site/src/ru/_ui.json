@@ -16,5 +16,12 @@
   "contents": "Содержание",
   "sec.level": "Уровнемер 80 ГГц",
   "sec.base": "60 ГГц Radar Base",
-  "group.Level sensor": "Уровнемер"
+  "group.Level sensor": "Уровнемер",
+  "shop": "Магазин",
+  "buy.level": "Комплект 80 ГГц радарного уровнемера",
+  "buy.base": "Отладочный комплект 60 ГГц Radar Base",
+  "buy.text": "Цены, версии и доставка — в магазине Kymopsis. Партии или своя прошивка: B2B.",
+  "buy.cta": "Открыть товар",
+  "f.blog": "Блог",
+  "f.contact": "Контакты"
 }

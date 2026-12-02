@@ -152,8 +152,10 @@
  "mq.st.wifi": "Wartet auf das Heim-WLAN und verbindet dann mit {host}.",
  "mq.t": "Smart Home (MQTT)",
  "mq.user": "Benutzername",
+ "nav.guides": "Anleitungen",
  "nav.home": "Start",
  "nav.scen": "Szenarien",
+ "nav.shop": "Shop ↗",
  "o.cloud": "Punktwolke",
  "o.cloud.d": "Rohdetektionen, nur zum Abstimmen",
  "o.trk": "Personen-Tracking",
@@ -238,6 +240,5 @@
  "wf.scan": "Suchen",
  "wf.scanning": "Suche läuft…",
  "wf.t": "Heim-Wi-Fi",
- "wf.trying": "Verbindung mit {ssid} wird versucht…",
- "nav.guides": "Anleitungen"
+ "wf.trying": "Verbindung mit {ssid} wird versucht…"
 }

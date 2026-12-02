@@ -152,8 +152,10 @@
  "mq.st.wifi": "家庭の Wi-Fi に接続後、{host} に接続します。",
  "mq.t": "スマートホーム（MQTT）",
  "mq.user": "ユーザー名",
+ "nav.guides": "ガイド",
  "nav.home": "ホーム",
  "nav.scen": "シナリオ",
+ "nav.shop": "ストア ↗",
  "o.cloud": "点群",
  "o.cloud.d": "生の検出点。調整用",
  "o.trk": "人物トラッキング",
@@ -238,6 +240,5 @@
  "wf.scan": "スキャン",
  "wf.scanning": "スキャン中…",
  "wf.t": "自宅の Wi-Fi",
- "wf.trying": "{ssid} への接続を試しています…",
- "nav.guides": "ガイド"
+ "wf.trying": "{ssid} への接続を試しています…"
 }

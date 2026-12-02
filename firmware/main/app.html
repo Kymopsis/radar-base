@@ -21,7 +21,8 @@ h1{font-size:26px;line-height:1.25;color:var(--head);margin:6px 0 4px;letter-spa
 h2{font-size:15px;color:var(--head);margin:0}
 .lead{margin:0 0 20px;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}.brand span{display:none}}
+#hs-nav,#hs-shop{white-space:nowrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}.brand span{display:none}.top .in{gap:8px}#hs-nav,#hs-shop{padding:7px 10px}.top .lang{max-width:96px}}
 .task{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;width:100%}
 .task:hover{border-color:#b9cdfa;box-shadow:0 2px 4px rgba(15,23,42,.05),0 10px 28px rgba(11,92,255,.08);transform:translateY(-1px)}
 .task .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eef4ff;color:var(--blue)}
@@ -97,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <header class="top"><div class="in">
  <div class="brand" onclick="go('home')"><img src="/logo.svg" alt="Kymopsis"><span>Radar Base</span></div>
  <div class="sp"></div>
- <a class="btn" id="hs-nav" href="/en/index.html" hidden data-i="nav.guides">Guides</a>
+ <a class="btn" id="hs-nav" href="/en/index.html" hidden data-i="nav.guides">Guides</a><a class="btn" id="hs-shop" href="https://kymopsis.com/?utm_source=radar-tool&amp;utm_medium=header&amp;utm_campaign=app" target="_blank" rel="noopener" hidden data-i="nav.shop">Shop ↗</a>
  <span class="chip" id="conn"><span class="dot" id="cdot"></span><span id="ctext" data-i="conn.wait">Connecting…</span></span>
  <button class="btn pri" id="usbbtn" hidden onclick="Link.open()" data-i="usb.connect">Connect USB</button>
  <select class="lang" id="lang" aria-label="Language"></select>
@@ -119,7 +120,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
   </div>
   <p class="note" data-i="hs.note">USB needs Chrome or Edge on a desktop computer. On phones and other browsers, use the board over Wi-Fi.</p>
   <a class="guides" id="hs-guides" href="/en/index.html"><span data-i="hs.guides">Guides: setup, Home Assistant, ESPHome, JSON</span> ›</a>
-  <div class="hfoot"><a id="hs-prod" href="https://kymopsis.com/product/60ghz-ceiling-presence-radar-development-kit/?utm_source=radar-site&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.product">Get a Radar Base dev kit</a><a href="https://kymopsis.com/b2b/?utm_source=radar-site&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.b2b">Volume and custom firmware: Kymopsis B2B</a><span data-i="hs.nocloud">No cloud: everything runs on your board and your network.</span><span data-i="foot.med">Wellness use only, not a medical device.</span></div>
+  <div class="hfoot"><a id="hs-prod" href="https://kymopsis.com/product/60ghz-ceiling-presence-radar-development-kit/?utm_source=radar-tool&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.product">Get a Radar Base dev kit</a><a href="https://kymopsis.com/b2b/?utm_source=radar-tool&amp;utm_medium=app&amp;utm_campaign=radar-base" target="_blank" rel="noopener" data-i="hs.b2b">Volume and custom firmware: Kymopsis B2B</a><span data-i="hs.nocloud">No cloud: everything runs on your board and your network.</span><span data-i="foot.med">Wellness use only, not a medical device.</span></div>
  </div>
  <div id="board-home">
  <h1 data-i="home.title">What would you like to do?</h1>
@@ -461,7 +462,7 @@ function setupInstall(){if(!HOSTED||!INSTALL_READY)return;if(!('serial' in navig
  w.setAttribute('manifest','/firmware/manifest.json');b.parentNode.insertBefore(w,b);b.setAttribute('slot','activate');w.appendChild(b);
  const sc=document.createElement('script');sc.type='module';sc.src='https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module';document.head.appendChild(sc)}
 function hostedView(live){if(!HOSTED)return;setupInstall();$('hosted').hidden=live;$('board-home').hidden=!live;$('conn').hidden=!live;document.querySelectorAll('a[href="/tools"]').forEach(a=>a.hidden=true);
- const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';const h=$('hs-nav');if(h){h.hidden=false;h.href='/'+LANG+'/index.html'}}
+ const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';const h=$('hs-nav');if(h){h.hidden=false;h.href='/'+LANG+'/index.html'};const sh=$('hs-shop');if(sh)sh.hidden=false}
 Link.tf32=function(type,u32){return this.tf(type,u32)};
 Link.tfF=function(type,f){const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f,true);return this.tf(type,d.getUint32(0,true))};
 

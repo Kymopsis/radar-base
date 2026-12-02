@@ -152,8 +152,10 @@
  "mq.st.wifi": "等連上家庭 Wi-Fi 後再連線 {host}。",
  "mq.t": "智慧家庭（MQTT）",
  "mq.user": "使用者名稱",
+ "nav.guides": "指南",
  "nav.home": "首頁",
  "nav.scen": "情境",
+ "nav.shop": "商城 ↗",
  "o.cloud": "點雲",
  "o.cloud.d": "原始偵測點，僅供調校",
  "o.trk": "人員追蹤",
@@ -238,6 +240,5 @@
  "wf.scan": "掃描",
  "wf.scanning": "掃描中…",
  "wf.t": "家用 Wi-Fi",
- "wf.trying": "正在嘗試加入 {ssid}…",
- "nav.guides": "指南"
+ "wf.trying": "正在嘗試加入 {ssid}…"
 }

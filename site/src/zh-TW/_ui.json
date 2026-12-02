@@ -16,5 +16,12 @@
   "contents": "目錄",
   "sec.level": "80 GHz 液位計",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "液位計"
+  "group.Level sensor": "液位計",
+  "shop": "商城",
+  "buy.level": "80 GHz 雷達液位計套件",
+  "buy.base": "60 GHz Radar Base 開發套件",
+  "buy.text": "價格、版本與運費請見 Kymopsis 商城。大量採購或客製韌體：B2B。",
+  "buy.cta": "查看商品",
+  "f.blog": "部落格",
+  "f.contact": "聯絡我們"
 }

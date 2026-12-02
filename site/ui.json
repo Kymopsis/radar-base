@@ -17,7 +17,14 @@
   "contents": "Contents",
   "sec.level": "80 GHz level sensor",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "Level sensor"
+  "group.Level sensor": "Level sensor",
+  "shop": "Shop",
+  "buy.level": "80 GHz radar level sensor kit",
+  "buy.base": "60 GHz Radar Base development kit",
+  "buy.text": "Prices, versions and shipping are on the Kymopsis store. Volume or custom firmware: B2B.",
+  "buy.cta": "View the product",
+  "f.blog": "Blog",
+  "f.contact": "Contact"
  },
  "zh-CN": {
   "open_app": "打开应用",
@@ -37,6 +44,13 @@
   "contents": "目录",
   "sec.level": "80 GHz 液位计",
   "sec.base": "60 GHz Radar Base",
-  "group.Level sensor": "液位计"
+  "group.Level sensor": "液位计",
+  "shop": "商城",
+  "buy.level": "80 GHz 雷达液位计套件",
+  "buy.base": "60 GHz Radar Base 开发套件",
+  "buy.text": "价格、版本和运费见 Kymopsis 商城。批量或定制固件：B2B。",
+  "buy.cta": "查看商品",
+  "f.blog": "博客",
+  "f.contact": "联系我们"
  }
 }

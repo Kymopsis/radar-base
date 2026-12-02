@@ -86,5 +86,12 @@
 "No reply - check TX/RX crossing, 3.3 V and baud": "응답 없음: TX/RX 교차, 3.3 V, 보드레이트를 확인하세요",
 "Maker protocol: function 04, Float32, low byte first.": "제조사 프로토콜: 기능 04, Float32, 하위 바이트 먼저.",
 "Starting point for other Modbus level transmitters.": "다른 Modbus 레벨 트랜스미터용 시작점.",
-"html:nows": "이 브라우저는 시리얼 포트를 열 수 없습니다. 데스크톱 <b>Chrome</b>이나 <b>Edge</b>, 또는 <a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">Windows 앱</a>을 쓰세요. 데모는 사용해 볼 수 있습니다."
+"html:nows": "이 브라우저는 시리얼 포트를 열 수 없습니다. 데스크톱 <b>Chrome</b>이나 <b>Edge</b>, 또는 <a href=\"https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest\">Windows 앱</a>을 쓰세요. 데모는 사용해 볼 수 있습니다.",
+"Shop ↗": "스토어 ↗",
+"80 GHz radar level sensor kit": "80 GHz 레이더 레벨 센서 키트",
+"Prices, versions and shipping are on the Kymopsis store. Volume or custom firmware: B2B.": "가격, 버전, 배송은 Kymopsis 스토어에서 확인하세요. 대량 또는 맞춤 펌웨어: B2B.",
+"View the product ↗": "제품 보기 ↗",
+"Shop: kymopsis.com": "스토어: kymopsis.com",
+"Blog": "블로그",
+"Contact": "문의"
 }

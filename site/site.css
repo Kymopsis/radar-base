@@ -18,6 +18,10 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .side a.on{background:#eaf1ff;color:var(--blue);font-weight:600}
 .ps{margin:18px 0 0;padding:8px 10px 0;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--head)}
 .tocbtn{display:none}
+.top .shop{white-space:nowrap}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 0;padding:16px 18px;border:1px solid #cfe0ff;border-radius:12px;background:#f3f7ff}
+.buy b{display:block;color:var(--head)}.buy span{font-size:14px;color:var(--sub)}.buy .btn{white-space:nowrap}
+footer a{color:var(--sub)}
 .ng{margin-top:12px;display:flex;flex-direction:column;gap:2px}.nh{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;padding:0 10px 4px}
 main{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 34px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.05)}
 h1{font-size:30px;line-height:1.25;color:var(--head);margin:0 0 12px;letter-spacing:-.01em}
