@@ -238,5 +238,6 @@
  "wf.scan": "Scan",
  "wf.scanning": "Scanning…",
  "wf.t": "Home Wi-Fi",
- "wf.trying": "Trying to join {ssid}…"
+ "wf.trying": "Trying to join {ssid}…",
+ "nav.guides": "Guides"
 }

@@ -7,5 +7,14 @@
   "group.Connect": "연결",
   "group.Smart home": "스마트홈",
   "group.Develop": "개발",
-  "group.Help": "도움말"
+  "group.Help": "도움말",
+  "brand": "레이더 가이드와 도구",
+  "desc": "Kymopsis 레이더 개발 키트용 가이드와 브라우저 도구: 60 GHz Radar Base와 80 GHz 레이더 레벨 센서. 클라우드 불필요.",
+  "nav.guides": "가이드",
+  "nav.app": "Radar Base 앱",
+  "nav.level": "레벨 센서 도구",
+  "contents": "목차",
+  "sec.level": "80 GHz 레벨 센서",
+  "sec.base": "60 GHz Radar Base",
+  "group.Level sensor": "레벨 센서"
 }

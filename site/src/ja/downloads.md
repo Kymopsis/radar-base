@@ -7,7 +7,7 @@ group: Develop
 
 ## ファームウェア
 
-いちばん簡単なのは、[ホーム](app)の **ファームウェアをインストール** ボタンです（デスクトップ版の Chrome または Edge、ボードは USB 接続）。同じファイルは GitHub にもあります：[Radar Base のリリース](https://github.com/Kymopsis/radar-base/releases)。
+いちばん簡単なのは、[Web アプリ](app)の **ファームウェアをインストール** ボタンです（デスクトップ版の Chrome または Edge、ボードは USB 接続）。同じファイルは GitHub にもあります：[Radar Base のリリース](https://github.com/Kymopsis/radar-base/releases)。
 ファームウェア 0.9.2 以降にはレーダーアプリ（3D 在室、呼吸と心拍）が含まれます。
 
 ## Windows 版 Radar Studio

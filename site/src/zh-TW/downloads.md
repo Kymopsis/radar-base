@@ -7,7 +7,7 @@ group: Develop
 
 ## 韌體
 
-最簡單的方法是[首頁](app)上的 **安裝韌體** 按鈕（桌面版 Chrome 或 Edge，開發板透過 USB 連接）。相同的檔案也在 GitHub 上：[Radar Base 發佈頁](https://github.com/Kymopsis/radar-base/releases)。
+最簡單的方法是[網頁應用程式](app)上的 **安裝韌體** 按鈕（桌面版 Chrome 或 Edge，開發板透過 USB 連接）。相同的檔案也在 GitHub 上：[Radar Base 發佈頁](https://github.com/Kymopsis/radar-base/releases)。
 韌體 0.9.2 及更新版本包含雷達應用（3D 人員存在；呼吸和心率）。
 
 ## Windows 版 Radar Studio

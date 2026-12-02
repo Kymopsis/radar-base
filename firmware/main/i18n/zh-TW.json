@@ -238,5 +238,6 @@
  "wf.scan": "掃描",
  "wf.scanning": "掃描中…",
  "wf.t": "家用 Wi-Fi",
- "wf.trying": "正在嘗試加入 {ssid}…"
+ "wf.trying": "正在嘗試加入 {ssid}…",
+ "nav.guides": "指南"
 }

@@ -7,7 +7,7 @@ group: Develop
 
 ## Прошивка
 
-Проще всего нажать кнопку **Установить прошивку** на [главной странице](app) (Chrome или Edge на компьютере, плата по USB). Те же файлы есть на GitHub: [релизы Radar Base](https://github.com/Kymopsis/radar-base/releases).
+Проще всего нажать кнопку **Установить прошивку** в [веб-приложении](app) (Chrome или Edge на компьютере, плата по USB). Те же файлы есть на GitHub: [релизы Radar Base](https://github.com/Kymopsis/radar-base/releases).
 Прошивка 0.9.2 и новее включает приложения радара (3D-присутствие; дыхание и пульс).
 
 ## Radar Studio для Windows

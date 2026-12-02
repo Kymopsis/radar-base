@@ -7,7 +7,7 @@ group: Develop
 
 ## Firmware
 
-The easiest way is the **Install firmware** button on the [home page](app) (Chrome or Edge on a desktop, board on
+The easiest way is the **Install firmware** button in the [web app](app) (Chrome or Edge on a desktop, board on
 USB). The same files are on GitHub: [Radar Base releases](https://github.com/Kymopsis/radar-base/releases).
 Firmware 0.9.2 and later include the radar apps (3D presence; breathing and heart rate).
 

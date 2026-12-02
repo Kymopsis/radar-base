@@ -238,5 +238,6 @@
  "wf.scan": "Suchen",
  "wf.scanning": "Suche läuft…",
  "wf.t": "Heim-Wi-Fi",
- "wf.trying": "Verbindung mit {ssid} wird versucht…"
+ "wf.trying": "Verbindung mit {ssid} wird versucht…",
+ "nav.guides": "Anleitungen"
 }

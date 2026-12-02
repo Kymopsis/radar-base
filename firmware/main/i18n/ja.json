@@ -238,5 +238,6 @@
  "wf.scan": "スキャン",
  "wf.scanning": "スキャン中…",
  "wf.t": "自宅の Wi-Fi",
- "wf.trying": "{ssid} への接続を試しています…"
+ "wf.trying": "{ssid} への接続を試しています…",
+ "nav.guides": "ガイド"
 }

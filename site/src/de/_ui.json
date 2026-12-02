@@ -1,3 +1,20 @@
-{"open_app": "App öffnen", "overview": "Übersicht", "no_cloud": "Keine Cloud. Ihre Radardaten bleiben auf Ihren Geräten.",
- "fallback": "Diese Seite ist noch nicht übersetzt; hier die englische Fassung.",
- "group.Start": "Start", "group.Connect": "Verbinden", "group.Smart home": "Smart Home", "group.Develop": "Entwickeln", "group.Help": "Hilfe"}
+{
+  "open_app": "App öffnen",
+  "overview": "Übersicht",
+  "no_cloud": "Keine Cloud. Ihre Radardaten bleiben auf Ihren Geräten.",
+  "fallback": "Diese Seite ist noch nicht übersetzt; hier die englische Fassung.",
+  "group.Start": "Start",
+  "group.Connect": "Verbinden",
+  "group.Smart home": "Smart Home",
+  "group.Develop": "Entwickeln",
+  "group.Help": "Hilfe",
+  "brand": "Radar-Anleitungen & Tools",
+  "desc": "Anleitungen und Browser-Tools für Kymopsis-Radar-Entwicklungskits: 60-GHz-Radar-Base und 80-GHz-Radar-Füllstandssensor. Ohne Cloud.",
+  "nav.guides": "Anleitungen",
+  "nav.app": "Radar-Base-App",
+  "nav.level": "Füllstand-Tool",
+  "contents": "Inhalt",
+  "sec.level": "80-GHz-Füllstandssensor",
+  "sec.base": "60 GHz Radar Base",
+  "group.Level sensor": "Füllstandssensor"
+}

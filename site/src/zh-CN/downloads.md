@@ -7,7 +7,7 @@ group: Develop
 
 ## 固件
 
-最简单的方法是[首页](app)上的 **安装固件** 按钮（桌面版 Chrome 或 Edge，开发板通过 USB 连接）。相同的文件也在 GitHub 上：[Radar Base 发布页](https://github.com/Kymopsis/radar-base/releases)。
+最简单的方法是[网页应用](app)上的 **安装固件** 按钮（桌面版 Chrome 或 Edge，开发板通过 USB 连接）。相同的文件也在 GitHub 上：[Radar Base 发布页](https://github.com/Kymopsis/radar-base/releases)。
 固件 0.9.2 及更高版本包含雷达应用（3D 存在；呼吸和心率）。
 
 ## Windows 版 Radar Studio

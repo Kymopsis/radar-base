@@ -238,5 +238,6 @@
  "wf.scan": "Cerca",
  "wf.scanning": "Ricerca…",
  "wf.t": "Wi-Fi di casa",
- "wf.trying": "Tentativo di connessione a {ssid}…"
+ "wf.trying": "Tentativo di connessione a {ssid}…",
+ "nav.guides": "Guide"
 }

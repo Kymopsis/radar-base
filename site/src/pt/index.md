@@ -1,41 +1,50 @@
 ---
-title: Kymopsis Radar Base
+title: Guias e ferramentas de radar no navegador
 nav: Visão geral
+description: Guias e ferramentas de navegador para os kits de desenvolvimento de radar Kymopsis: Radar Base de 60 GHz e sensor de nível por radar de 80 GHz. No navegador, sem nuvem.
 ---
-# Radar Base
+# Guias e ferramentas de radar no navegador
+
+Guias de configuração e ferramentas de navegador para os kits de desenvolvimento de radar Kymopsis: o **sensor de nível por radar de 80 GHz** e o **Radar Base de 60 GHz** (presença, gestos com a mão, respiração). Tudo roda no seu navegador ou na sua própria rede.
+
+## Ferramentas de navegador
+
+[[cards]]
+- **Ferramenta de nível** | Leia a distância, a curva de eco e as configurações do sensor de nível de 80 GHz por UART ou RS-485 Modbus. | /level/
+- **App web Radar Base** | Conecte um Radar Base de 60 GHz por USB, instale o firmware aberto com um clique e veja os resultados ao vivo. | /app/
+[[/cards]]
+
+> As duas ferramentas usam Web Serial: Chrome ou Edge no computador. No celular, leia estes guias ou abra uma placa Radar Base pelo Wi-Fi.
+
+## Sensor de nível por radar de 80 GHz
+
+Um radar FMCW de 76–81 GHz para medir sem contato o nível de líquidos e sólidos em tanques, silos, poços de drenagem e poços, com zona morta de 6 cm. O firmware de nível é fixo; o kit é destinado à medição de nível dentro de tanques e recipientes fechados.
+
+- **Kit de 20 m**: placa de radar + radome com lente, ±2 mm na nossa bancada, UART de 3,3 V (adaptador USB-TTL incluído).
+- **Unidade completa de 60 m**: lente grande em caixa metálica com display, ±4 mm, RS-485 Modbus RTU e 4–20 mA.
+- **Kit de desenvolvedor de 60 m**: a mesma placa e lente grande; você imprime a caixa. UART de 3,3 V.
+
+[[cards]]
+- **Guia do sensor de nível** | Qual versão escolher, ligação UART e RS-485, conteúdo da caixa. | level-sensor
+- **Usar a ferramenta de nível** | Conectar, ajustar a faixa, aprender ecos falsos, ler Modbus, exportar CSV. | level-tool
+[[/cards]]
+
+## 60 GHz Radar Base
 
 O Radar Base conecta um módulo de radar mmWave de 60 GHz ao seu computador, ao seu celular e à sua casa inteligente.
 O trabalho de radar é feito pelo próprio radar no seu chip; o Radar Base carrega apps de radar nele, transforma os
 resultados em um formato JSON simples e os disponibiliza por USB e Wi-Fi.
 
 [[cards]]
-- **Execute um app de radar pronto** | Posições de pessoas em 3D, detecção de quedas, respiração e frequência cardíaca. Sem programar. | getting-started
-- **Use no navegador por USB** | Conecte, abra este site no Chrome ou Edge e pronto. Sem Wi-Fi. | usb
-- **Coloque na sua rede Wi-Fi de casa** | Acesse em http://kymradar.local de qualquer celular ou computador em casa. | wifi
-- **Crie sua própria integração** | Leia os resultados em JSON por USB ou WebSocket a partir de qualquer programa. | json-api
+- **Primeiros passos** | Da caixa a resultados ao vivo em cerca de 15 minutos: presença, gestos, respiração (experimental, não médico). | getting-started
+- **No navegador via USB** | Conecte, abra o app web no Chrome ou Edge e pronto. Sem Wi-Fi. | usb
+- **No Wi-Fi de casa** | Acesse em http://kymradar.local de qualquer celular ou computador em casa. | wifi
+- **Home Assistant e ESPHome** | Descoberta automática via MQTT, ou o componente ESPHome. | home-assistant
+- **Sua própria integração** | Leia os resultados em JSON por USB ou WebSocket em qualquer programa. | json-api
+- **Downloads** | Radar Studio para Windows, firmware aberto, código-fonte. | downloads
 [[/cards]]
 
-## Hardware testado
-
-| Hardware | Status |
-|---|---|
-| Kit de desenvolvimento Kymopsis Radar Base | Testado. Funciona logo de início; perfil de placa incluído |
-| Montagem DIY da Kymopsis: ESP32-S3 DevKit e o módulo de radar de 60 GHz na sua placa do radar, ligados como em [Primeiros passos](getting-started) | Testado. Funciona logo de início; perfil de placa incluído |
-| Outras placas e módulos de radar | Não testado. Confira você mesmo a atribuição de pinos e o perfil de placa; o app então mostra "Placa desconhecida, ângulos não calibrados" |
-
-## Edições aberta e de kit de desenvolvimento
-
-| Recurso | Firmware aberto | Firmware do kit de desenvolvimento |
-|---|---|---|
-| Executar apps de radar a partir da memória do radar, visualizações ao vivo | Sim | Sim |
-| JSON por USB e Wi-Fi, app web em 11 idiomas | Sim | Sim |
-| Wi-Fi doméstico, hotspot de reserva, Home Assistant (MQTT) | Sim | Sim |
-| Fluxo de dados brutos, ajustes e autoteste | Sim | Sim |
-| Gravar um app na flash do próprio radar, com backup | - | Sim |
-| Gravação em lote: PASS / FAIL, contador, registro CSV | - | Sim |
-| Perfil de placa definido na fábrica | - | Sim |
-
-## Como tudo se encaixa
+### Como tudo se encaixa
 
 [[diagram]]
 
@@ -47,15 +56,32 @@ resultados em um formato JSON simples e os disponibiliza por USB e Wi-Fi.
 | Seu próprio código | Lê os resultados JSON por USB ou WebSocket |
 | Casa inteligente | Home Assistant via MQTT (descoberta automática), componente ESPHome |
 
-## Formas de conectar
+### Hardware testado
 
-| Modo | Quando usar | Guia |
+| Hardware | Status |
+|---|---|
+| Kit de desenvolvimento Kymopsis Radar Base | Testado. Funciona logo de início; perfil de placa incluído |
+| Montagem DIY da Kymopsis: ESP32-S3 DevKit e o módulo de radar de 60 GHz na sua placa do radar, ligados como em [Primeiros passos](getting-started) | Testado. Funciona logo de início; perfil de placa incluído |
+| Outras placas e módulos de radar | Não testado. Confira você mesmo a atribuição de pinos e o perfil de placa; o app então mostra "Placa desconhecida, ângulos não calibrados" |
+
+### Edições aberta e de kit de desenvolvimento
+
+| Recurso | Firmware aberto | Firmware do kit de desenvolvimento |
 |---|---|---|
-| USB | Primeiros passos e desenvolvimento. Funciona em qualquer lugar, sem rede | [USB no navegador](usb) |
-| Wi-Fi de casa | Uso diário a partir de celulares e computadores em casa | [Wi-Fi de casa](wifi) |
-| Hotspot | Primeira configuração, ou quando não há rede doméstica disponível | [Hotspot de reserva](hotspot) |
-| Home Assistant | Automações: luzes, alertas, painéis | [Home Assistant](home-assistant) |
+| Executar apps de radar a partir da memória do radar, visualizações ao vivo | Sim | Sim |
+| JSON por USB e Wi-Fi, app web em 11 idiomas | Sim | Sim |
+| Wi-Fi doméstico, hotspot de reserva, Home Assistant (MQTT) | Sim | Sim |
+| Fluxo de dados brutos, ajustes e autoteste | Sim | Sim |
+| Gravar um app na flash do próprio radar, com backup | - | Sim |
+| Gravação em lote: PASS / FAIL, contador, registro CSV | - | Sim |
+| Perfil de placa definido na fábrica | - | Sim |
 
-O Radar Base nunca precisa de uma conta na nuvem. Seus dados de radar ficam nos seus próprios dispositivos.
+## Obter o hardware
 
-Volume, módulos pré-gravados ou firmware personalizado: [Kymopsis B2B](https://kymopsis.com/b2b/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base)
+| Kit | Onde |
+|---|---|
+| Kit de sensor de nível por radar de 80 GHz | [Página do produto](https://kymopsis.com/product/80-ghz-radar-level-sensor-development-kit/?utm_source=radar-site&utm_medium=docs&utm_campaign=level) |
+| Kit de desenvolvimento Radar Base de 60 GHz | [Página do produto](https://kymopsis.com/product/60ghz-ceiling-presence-radar-development-kit/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base) |
+| Volume, módulos pré-gravados ou firmware sob medida | [Kymopsis B2B](https://kymopsis.com/b2b/?utm_source=radar-site&utm_medium=docs&utm_campaign=radar-base) |
+
+Nenhuma dessas ferramentas precisa de conta na nuvem. Seus dados de radar ficam nos seus dispositivos.
