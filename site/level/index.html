@@ -27,7 +27,7 @@ button.danger{color:var(--err)}
 .rb{font-size:12px;color:var(--sub);white-space:nowrap}
 .conn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .conn select{width:auto}
-.top .brand span{display:none}.top select.lang{width:auto;flex-shrink:0}.top .btn{white-space:nowrap}
+@media(max-width:1180px){.top .brand span{display:none}}.top select.lang{width:auto;flex-shrink:0}.top .btn{white-space:nowrap}
 .status{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
 .dot{width:10px;height:10px;border-radius:50%;background:#9aa5b1}
 .read{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px;align-items:center}
@@ -42,13 +42,13 @@ canvas{width:100%;display:block}
 @media(max-width:820px){.top .btn:not(.shop){display:none}}
 footer{max-width:1280px}
 .lvbuy{max-width:1280px;margin:-22px auto 26px;padding:0 16px}
-@media(max-width:520px){.row{grid-template-columns:104px minmax(0,1fr) auto}.big{font-size:44px}.stats{grid-template-columns:auto auto}.status{font-size:13px}}
+@media(max-width:520px){.top .status #stxt{display:none}.top select.lang{max-width:96px}.row{grid-template-columns:104px minmax(0,1fr) auto}.big{font-size:44px}.stats{grid-template-columns:auto auto}.status{font-size:13px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="/" id="hbrand"><img src="../logo.svg" alt="Kymopsis"><span>80 GHz level sensor tool</span></a>
-  <nav class="tnav"><a href="/en/index.html" id="nguides">Guides</a><a href="/en/level-sensor.html" id="nlguide">Level sensor guide</a><a class="on" href="/level/">Level sensor tool</a></nav>
+  <a class="brand" href="/en/index.html" id="hbrand"><img src="../logo.svg" alt="Kymopsis"><span>Radar guides &amp; tools</span></a>
+  <nav class="tnav"><a href="/en/index.html" id="nguides">Guides</a><a href="/app/">Radar Base app</a><a class="on" href="/level/">Level sensor tool</a></nav>
   <div class="sp"></div>
   <div class="status"><span class="dot" id="dot"></span><span id="stxt">Not connected</span></div>
   <a class="btn" href="https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest">Windows app</a>
@@ -362,7 +362,7 @@ async function setLang(code,save){
  if(code!=="en"){try{const r=await fetch("i18n/"+code+".json");if(!r.ok)throw 0;TR=await r.json()}catch(e){TR={};code="en"}}else TR={};
  LANG=code;if(save)try{localStorage.setItem("kym.lang",code)}catch(e){}
  document.documentElement.lang=code;$("lang").value=code;
- $("nguides").href="/"+code+"/index.html";$("nlguide").href="/"+code+"/level-sensor.html";
+ $("nguides").href=$("hbrand").href="/"+code+"/index.html";
  translateStatic();fillHints()}
 function fillHints(){$("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter at 3.3 V: TXD → RX0, RXD → TX0, GND → GND. 115200 baud.");
  $("cbtn").textContent=L(running&&!demo?"Disconnect":"Connect…");$("demo").textContent=L(demo?"Stop demo":"Demo data");

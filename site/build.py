@@ -159,7 +159,7 @@ def page_html(lang, page, langs_built, root=False):
     kind = "level" if meta.get("group") == "Level sensor" else ("base" if page != "index" else "")
     buy = (f'<div class="buy"><div><b>{html.escape(u["buy." + kind])}</b><span>{html.escape(u["buy.text"])}</span></div>'
            f'<a class="btn pri" href="{store(PRODUCT[kind], "cta", page)}">{html.escape(u["buy.cta"])} ↗</a></div>') if kind else ""
-    tnav = (f'<nav class="tnav"><a href="index.html"{" class=on" if page == "index" else ""}>{html.escape(u["nav.guides"])}</a>'
+    tnav = (f'<nav class="tnav"><a class="on" href="index.html">{html.escape(u["nav.guides"])}</a>'
             f'<a href="/app/">{html.escape(u["nav.app"])}</a><a href="/level/">{html.escape(u["nav.level"])}</a></nav>')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {base}{redirect}<title>{html.escape(meta.get('title', 'Radar Base'))} · Kymopsis</title>
