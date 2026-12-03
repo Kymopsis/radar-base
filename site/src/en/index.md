@@ -6,7 +6,7 @@ description: Guides and browser tools for Kymopsis radar development kits: the 6
 # Radar guides and browser tools
 
 Setup guides and in-browser tools for Kymopsis radar development kits: the **80 GHz radar level sensor** and the
-**60 GHz Radar Base** (presence, hand gestures, breathing). Everything runs in your browser or on your own network.
+**60 GHz presence & gesture radar** (presence, hand gestures, breathing). Everything runs in your browser or on your own network.
 
 ## Browser tools
 
@@ -33,7 +33,9 @@ A 76–81 GHz FMCW radar for non-contact liquid and solid level in tanks, silos,
 - **Using the level tool** | Connect, set the range, learn false echoes, read Modbus, export CSV. | level-tool
 [[/cards]]
 
-## 60 GHz Radar Base
+## 60 GHz presence & gesture radar (Radar Base)
+
+Sense people, hand gestures and breathing with a 60 GHz radar, and see the results on your computer, phone or in Home Assistant. Radar Base is the ESP32-S3 board in the kit that makes this work.
 
 Radar Base connects a 60 GHz mmWave radar module to your computer, your phone and your smart home.
 The radar does the radar work on its own chip; Radar Base loads radar apps into it, turns their results into

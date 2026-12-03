@@ -31,7 +31,9 @@ Ein 76–81-GHz-FMCW-Radar für die berührungslose Füllstandsmessung von Flüs
 - **Füllstand-Tool verwenden** | Verbinden, Messbereich einstellen, Störechos lernen, Modbus lesen, CSV exportieren. | level-tool
 [[/cards]]
 
-## 60 GHz Radar Base
+## 60-GHz-Radar für Anwesenheit und Gesten (Radar Base)
+
+Erkennen Sie Personen, Handgesten und Atmung mit einem 60-GHz-Radar und sehen Sie die Ergebnisse auf Computer, Handy oder in Home Assistant. Radar Base ist die ESP32-S3-Platine im Kit, die das möglich macht.
 
 Radar Base verbindet ein 60-GHz-mmWave-Radarmodul mit Ihrem Computer, Ihrem Handy und Ihrem Smart Home.
 Die Radararbeit erledigt das Radar auf seinem eigenen Chip; Radar Base lädt Radar-Apps hinein, wandelt deren

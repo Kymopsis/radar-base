@@ -5,7 +5,7 @@ description: Guides et outils navigateur pour les kits de développement radar K
 ---
 # Guides et outils radar dans le navigateur
 
-Guides de mise en route et outils navigateur pour les kits de développement radar Kymopsis : le **capteur de niveau radar 80 GHz** et le **Radar Base 60 GHz** (présence, gestes de la main, respiration). Tout fonctionne dans votre navigateur ou sur votre propre réseau.
+Guides de mise en route et outils navigateur pour les kits de développement radar Kymopsis : le **capteur de niveau radar 80 GHz** et le **Radar 60 GHz de présence et de gestes** (présence, gestes de la main, respiration). Tout fonctionne dans votre navigateur ou sur votre propre réseau.
 
 ## Outils navigateur
 
@@ -31,7 +31,9 @@ Un radar FMCW 76–81 GHz pour mesurer sans contact le niveau de liquides et de 
 - **Utiliser l'outil de niveau** | Connexion, plage, apprentissage des faux échos, lecture Modbus, export CSV. | level-tool
 [[/cards]]
 
-## 60 GHz Radar Base
+## Radar 60 GHz de présence et de gestes (Radar Base)
+
+Détectez la présence, les gestes de la main et la respiration avec un radar 60 GHz, et voyez les résultats sur votre ordinateur, votre téléphone ou dans Home Assistant. Radar Base est la carte ESP32-S3 du kit qui rend cela possible.
 
 Radar Base relie un module radar mmWave 60 GHz à votre ordinateur, à votre téléphone et à votre maison connectée.
 Le travail radar est fait par le radar sur sa propre puce ; Radar Base y charge des applis radar, transforme leurs
