@@ -22,6 +22,8 @@ Un radar FMCW de 76–81 GHz que mide sin contacto la distancia a una superficie
 | Alimentación | 3,3 V, 135 mA típico (usa una fuente de 1 A) | 15–28 VCC, 0,5 W máx. | 3,3 V |
 | Montaje | Radomo con lente roscado | Rosca de proceso G1½, IP67 | Rosca de lente G1½ |
 
+![Fotos reales, de izquierda a derecha: kit de 20 m, kit de desarrollo de 60 m, equipo completo de 60 m.](img/level-versions-photo.webp)
+
 Elige el kit de 20 m para cubos, tanques y fosos de pocos metros donde importan los milímetros. Elige una versión de 60 m para silos altos y pozos: el haz estrecho evita los ecos de las paredes.
 
 ## Cableado
@@ -52,6 +54,8 @@ La unidad de 60 m se entrega sin encapsular, así que puedes abrirla y usar la U
 Siguiente: [Usar la herramienta de nivel](level-tool).
 
 ## Consejos de montaje
+
+![Por qué importa la lente: la placa sola emite un haz ancho (izquierda); la bocina y la lente lo estrechan a unos 8° (derecha), y paredes y escaleras dan menos ecos falsos.](img/beam-wide-vs-narrow-3d.webp)
 
 - Monta el sensor perpendicular a la superficie, lejos del chorro de llenado y de la pared.
 - Deja escaleras, agitadores y soldaduras fuera del haz cuando puedas, y usa el aprendizaje de ecos falsos para el resto.

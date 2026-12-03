@@ -43,3 +43,4 @@ footer{max-width:1180px;margin:auto;padding:0 16px 32px;display:flex;flex-wrap:w
  .tocbtn:after{content:"\25BE";color:var(--sub)}.tocopen .tocbtn:after{content:"\25B4"}
  .side{display:none;position:static;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px}.tocopen .side{display:flex}
  main{padding:20px 18px}.cards{grid-template-columns:1fr}.brand span{display:none}h1{font-size:25px}}
+figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0b0f17}figcaption{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.45}

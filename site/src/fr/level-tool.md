@@ -13,6 +13,8 @@ L'[outil capteur de niveau](/level/) fonctionne entièrement dans votre navigate
 - **Plutôt l'application Windows** | Mêmes fonctions, pour les PC sans Chrome ni Edge. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![L’outil de niveau avec ses données de démo : distance, courbe d’écho avec le pic marqué, et tendance de distance.](img/level-tool-demo.webp)
+
 ## Première mesure en UART
 
 1. Câblez la carte comme dans le [guide du capteur de niveau](level-sensor) et branchez l'adaptateur USB-TTL sur l'ordinateur.

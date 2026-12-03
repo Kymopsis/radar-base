@@ -13,6 +13,8 @@ Das [Füllstand-Tool](/level/) läuft vollständig in Ihrem Browser; es wird nic
 - **Stattdessen die Windows-App** | Dieselben Funktionen, für PCs ohne Chrome oder Edge. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![Das Füllstand-Tool mit Demodaten: Abstand, Echokurve mit markiertem Peak und Abstandsverlauf.](img/level-tool-demo.webp)
+
 ## Erste Messung über UART
 
 1. Die Platine wie in der [Füllstand-Anleitung](level-sensor) verdrahten und den USB-TTL-Adapter am Computer anstecken.

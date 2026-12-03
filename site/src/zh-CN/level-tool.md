@@ -13,6 +13,8 @@ description: 如何使用 Kymopsis 液位计浏览器工具：通过 UART 或 RS
 - **改用 Windows 应用** | 功能相同，适合没有 Chrome 或 Edge 的电脑。 | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![液位计工具的演示数据：距离读数、标出峰值的回波曲线，以及距离趋势。](img/level-tool-demo.webp)
+
 ## 通过 UART 完成第一次测量
 
 1. 按[液位计指南](level-sensor)接好雷达板，把 USB 转 TTL 模块插到电脑上。

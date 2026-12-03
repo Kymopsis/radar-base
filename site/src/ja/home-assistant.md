@@ -8,6 +8,8 @@ group: Smart home
 Radar Base は MQTT ディスカバリーで Home Assistant に自動的に表示されます。ご自身の MQTT ブローカーを使います。
 一般的なのは Home Assistant の **Mosquitto broker** アドオンです。Kymopsis はブローカーもクラウドも運用しません。データがネットワークの外に出ることはありません。
 
+![在室検知の一般的な取付け：天井から下向き、または壁面。](img/scene-presence.webp)
+
 ## 必要なもの
 
 - **Mosquitto broker** アドオンと **MQTT** 連携を入れた Home Assistant、またはご自身で運用している別の MQTT ブローカー。

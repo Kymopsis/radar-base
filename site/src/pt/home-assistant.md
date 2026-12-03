@@ -8,6 +8,8 @@ group: Smart home
 O Radar Base aparece sozinho no Home Assistant por meio da descoberta MQTT. Você usa o seu próprio broker MQTT, normalmente
 o complemento **Mosquitto broker** do Home Assistant. A Kymopsis não opera broker nem nuvem; nada sai da sua rede.
 
+![Montagem típica para presença: no teto voltado para baixo, ou na parede.](img/scene-presence.webp)
+
 ## O que você precisa
 
 - Home Assistant com o complemento **Mosquitto broker** e a integração **MQTT**, ou qualquer outro broker MQTT que você mesmo execute.

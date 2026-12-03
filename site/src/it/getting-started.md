@@ -14,6 +14,8 @@ Questa guida ti porta dalla scatola ai risultati radar in tempo reale in circa 1
 - Due cavi USB: uno per Radar Base, uno per alimentare la scheda portante del radar
 - Un computer con Chrome o Edge (Windows, macOS, Linux o ChromeOS)
 
+![La scheda radar a 60 GHz con antenna PCB (2T2R, 25 × 31,5 mm).](img/radar-board-photo.webp)
+
 ## 1. Prepara la scheda portante del radar
 
 Rimuovi tutti i ponticelli dal connettore seriale della scheda (J9) e dal connettore di boot P19 / GND / P12.
@@ -37,6 +39,8 @@ Spegni prima tutto. Collega **prima GND**, poi il resto. Le etichette sono quell
 | GPIO6 | P19 | Selezione del boot |
 | GPIO12 | SPI CLK | Clock dei dati grezzi (solo per l'uso dei dati grezzi) |
 | GPIO11 | SPI MOSI | Dati grezzi (non usare MISO) |
+
+![Un Radar Base sul banco: il radar sulla sua scheda di interfaccia, collegato al controller ESP32-S3.](img/radar-base-bench-photo.webp)
 
 Il radar è alimentato dalla propria scheda portante (assorbe fino a circa 600 mA). Non alimentarlo mai dal pin 3V3 della
 scheda del controller.

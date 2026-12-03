@@ -22,6 +22,8 @@ Ein 76–81-GHz-FMCW-Radar, das den Abstand zu einer Flüssigkeits- oder Schütt
 | Versorgung | 3,3 V, typ. 135 mA (Netzteil mit 1 A verwenden) | 15–28 VDC, max. 0,5 W | 3,3 V |
 | Montage | Linsen-Radom mit Gewinde | G1½-Prozessgewinde, IP67 | G1½-Linsengewinde |
 
+![Echte Fotos, von links: 20-m-Kit, 60-m-Entwicklerkit, 60-m-Komplettgerät.](img/level-versions-photo.webp)
+
 Das 20-m-Kit passt zu Eimern, Tanks und Schächten von wenigen Metern Tiefe, wo Millimeter zählen. Für hohe Silos und Brunnen eine 60-m-Version wählen: Der schmale Strahl hält Echos von den Wänden fern.
 
 ## Verdrahtung
@@ -52,6 +54,8 @@ Das 60-m-Gerät wird unvergossen geliefert; Sie können es also öffnen und übe
 Weiter: [Füllstand-Tool verwenden](level-tool).
 
 ## Montagetipps
+
+![Warum die Linse zählt: Die nackte Platine strahlt breit (links); Horn und Linse bündeln auf etwa 8° (rechts), so liefern Tankwände und Leitern weniger Störechos.](img/beam-wide-vs-narrow-3d.webp)
 
 - Den Sensor senkrecht zur Oberfläche montieren, weg vom Zulaufstrahl und von der Tankwand.
 - Leitern, Rührwerke und Schweißnähte möglichst aus dem Strahl halten, den Rest per Störecho-Lernen ausblenden.

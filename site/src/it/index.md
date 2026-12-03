@@ -20,6 +20,8 @@ Guide di configurazione e strumenti da browser per i kit di sviluppo radar Kymop
 
 Un radar FMCW a 76–81 GHz per misurare senza contatto il livello di liquidi e solidi in serbatoi, silos, pozzetti e pozzi, con zona morta di 6 cm. Il firmware di livello è fisso; il kit è pensato per la misura di livello all'interno di serbatoi e contenitori chiusi.
 
+![Kit di livello a 80 GHz in 3D: a sinistra la scheda 60 m con tromba e lente in PTFE, a destra la scheda 20 m con il radome a lente, smontati e montati.](img/level-kits-3d.webp)
+
 - **Kit 20 m**: scheda radar + radome con lente, ±2 mm al nostro banco, UART a 3,3 V (adattatore USB-TTL incluso).
 - **Unità completa 60 m**: grande lente in custodia metallica con display, ±4 mm, RS-485 Modbus RTU e 4–20 mA.
 - **Kit sviluppatore 60 m**: stessa scheda e grande lente; la custodia la stampi tu. UART a 3,3 V.
@@ -34,6 +36,8 @@ Un radar FMCW a 76–81 GHz per misurare senza contatto il livello di liquidi e 
 Radar Base collega un modulo radar mmWave a 60 GHz al tuo computer, al tuo telefono e alla tua smart home.
 Il lavoro radar lo fa il radar sul proprio chip; Radar Base vi carica le app radar, trasforma i loro risultati in un
 semplice formato JSON e li rende disponibili via USB e Wi-Fi.
+
+![Moduli radar a 60 GHz in 3D, stessa scala: a sinistra la scheda con antenna PCB usata con Radar Base, a destra il modulo con antenna nel package (AiP).](img/radar-boards-3d.webp)
 
 [[cards]]
 - **Per iniziare** | Dalla scatola ai risultati dal vivo in circa 15 minuti: presenza, gesti, respirazione (sperimentale, non medico). | getting-started

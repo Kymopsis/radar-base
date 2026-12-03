@@ -14,6 +14,8 @@ Este guia leva você da caixa até resultados de radar ao vivo em cerca de 15 mi
 - Dois cabos USB: um para o Radar Base e outro para alimentar a placa do radar
 - Um computador com Chrome ou Edge (Windows, macOS, Linux ou ChromeOS)
 
+![A placa de radar de 60 GHz com antena PCB (2T2R, 25 × 31,5 mm).](img/radar-board-photo.webp)
+
 ## 1. Prepare a placa do radar
 
 Retire todas as tampas de jumper do conector serial da placa (J9) e do conector de boot P19 / GND / P12.
@@ -37,6 +39,8 @@ Desligue tudo primeiro. Conecte **o GND primeiro** e depois o resto. Os nomes s�
 | GPIO6 | P19 | Seleção de boot |
 | GPIO12 | SPI CLK | Clock dos dados brutos (somente para dados brutos) |
 | GPIO11 | SPI MOSI | Dados brutos (não use MISO) |
+
+![Um Radar Base na bancada: o radar na placa de interface, ligado ao controlador ESP32-S3.](img/radar-base-bench-photo.webp)
 
 O radar é alimentado pela própria placa (consome até cerca de 600 mA). Nunca o alimente pelo pino 3V3 da placa do
 controlador.

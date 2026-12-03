@@ -13,6 +13,8 @@ description: Kymopsis 레벨 센서 브라우저 도구 사용법: UART 또는 R
 - **Windows 앱 사용** | 같은 기능, Chrome이나 Edge가 없는 PC용. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![데모 데이터로 실행 중인 레벨 센서 도구: 거리, 피크가 표시된 에코 곡선, 거리 추이.](img/level-tool-demo.webp)
+
 ## UART로 첫 측정
 
 1. [레벨 센서 가이드](level-sensor)대로 보드를 배선하고 USB-TTL 어댑터를 컴퓨터에 꽂습니다.

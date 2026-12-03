@@ -22,6 +22,8 @@ Setup guides and in-browser tools for Kymopsis radar development kits: the **80 
 A 76–81 GHz FMCW radar for non-contact liquid and solid level in tanks, silos, sumps and wells, with a blind zone of
 6 cm. The level firmware is fixed; the kit is meant for level measurement inside closed tanks and vessels.
 
+![80 GHz level kits in 3D: the 60 m board with horn and PTFE lens (left) and the 20 m board with its lens radome (right), each apart and assembled.](img/level-kits-3d.webp)
+
 - **20 m kit**: radar board + lens radome, ±2 mm on our bench, 3.3 V UART (USB-to-TTL adapter included).
 - **60 m complete unit**: large lens in a metal housing with display, ±4 mm, RS-485 Modbus RTU and 4–20 mA.
 - **60 m developer kit**: the same board and large lens; you print the housing. 3.3 V UART.
@@ -36,6 +38,8 @@ A 76–81 GHz FMCW radar for non-contact liquid and solid level in tanks, silos,
 Radar Base connects a 60 GHz mmWave radar module to your computer, your phone and your smart home.
 The radar does the radar work on its own chip; Radar Base loads radar apps into it, turns their results into
 one simple JSON format, and serves them over USB and Wi-Fi.
+
+![60 GHz radar modules in 3D, same scale: the PCB-antenna board used with Radar Base (left) and the antenna-in-package module (right).](img/radar-boards-3d.webp)
 
 [[cards]]
 - **Getting started** | From the box to live results in about 15 minutes: presence, hand gestures, breathing (experimental, not medical). | getting-started

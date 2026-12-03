@@ -14,6 +14,8 @@ Diese Anleitung führt Sie in etwa 15 Minuten vom Karton zu Live-Radarergebnisse
 - Zwei USB-Kabel: eines für Radar Base, eines für die Stromversorgung des Radar-Trägers
 - Einen Computer mit Chrome oder Edge (Windows, macOS, Linux oder ChromeOS)
 
+![Die 60-GHz-Radarplatine mit PCB-Antenne (2T2R, 25 × 31,5 mm).](img/radar-board-photo.webp)
+
 ## 1. Radar-Träger vorbereiten
 
 Entfernen Sie alle Jumper-Kappen von der seriellen Stiftleiste (J9) des Trägers und von der Boot-Stiftleiste
@@ -38,6 +40,8 @@ Radar-Träger aufgedruckten.
 | GPIO6 | P19 | Boot-Auswahl |
 | GPIO12 | SPI CLK | Takt für Rohdaten (nur für Rohdaten) |
 | GPIO11 | SPI MOSI | Rohdaten (MISO nicht verwenden) |
+
+![Ein Radar Base auf dem Tisch: das Radar auf seiner Interface-Platine, verdrahtet mit dem ESP32-S3-Controller.](img/radar-base-bench-photo.webp)
 
 Das Radar wird über seinen eigenen Träger versorgt (es zieht bis zu etwa 600 mA). Versorgen Sie es nie über den
 3V3-Pin des Controller-Boards.

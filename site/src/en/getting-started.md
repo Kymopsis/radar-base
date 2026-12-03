@@ -14,6 +14,8 @@ This guide takes you from the box to live radar results in about 15 minutes.
 - Two USB cables: one for Radar Base, one to power the radar carrier
 - A computer with Chrome or Edge (Windows, macOS, Linux or ChromeOS)
 
+![The 60 GHz PCB-antenna radar board (2T2R, 25 × 31.5 mm).](img/radar-board-photo.webp)
+
 ## 1. Prepare the radar carrier
 
 Remove all jumper caps from the carrier's serial header (J9) and from the P19 / GND / P12 boot header.
@@ -37,6 +39,8 @@ Power everything off first. Connect **GND first**, then the rest. Labels are the
 | GPIO6 | P19 | Boot select |
 | GPIO12 | SPI CLK | Raw data clock (raw-data use only) |
 | GPIO11 | SPI MOSI | Raw data (do not use MISO) |
+
+![A Radar Base on the bench: the radar on its interface board, wired to the ESP32-S3 controller.](img/radar-base-bench-photo.webp)
 
 The radar is powered by its own carrier (it draws up to about 600 mA). Never power it from the 3V3 pin of the
 controller board.

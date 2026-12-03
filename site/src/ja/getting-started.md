@@ -14,6 +14,8 @@ group: Start
 - USB ケーブル 2 本：Radar Base 用と、レーダーのキャリアボードへの給電用
 - Chrome または Edge が動くパソコン（Windows、macOS、Linux、ChromeOS）
 
+![60 GHz PCB アンテナ・レーダー基板（2T2R、25 × 31.5 mm）。](img/radar-board-photo.webp)
+
 ## 1. レーダーのキャリアボードを準備する
 
 キャリアボードのシリアルヘッダー（J9）と、P19 / GND / P12 のブートヘッダーから、ジャンパーキャップをすべて外します。
@@ -37,6 +39,8 @@ group: Start
 | GPIO6 | P19 | ブート選択 |
 | GPIO12 | SPI CLK | 生データのクロック（生データ用のみ） |
 | GPIO11 | SPI MOSI | 生データ（MISO は使わない） |
+
+![作業台の Radar Base：インターフェース基板上のレーダーを ESP32-S3 コントローラーに配線。](img/radar-base-bench-photo.webp)
 
 レーダーはキャリアボード自身の電源で動きます（最大約 600 mA）。コントローラーボードの 3V3 ピンから給電しないでください。
 

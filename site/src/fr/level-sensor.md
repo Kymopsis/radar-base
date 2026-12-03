@@ -22,6 +22,8 @@ Un radar FMCW 76–81 GHz qui mesure sans contact la distance jusqu'à une surfa
 | Alimentation | 3,3 V, 135 mA typique (alimentation de 1 A) | 15–28 VCC, 0,5 W max | 3,3 V |
 | Montage | Radôme à lentille fileté | Filetage process G1½, IP67 | Filetage de lentille G1½ |
 
+![Photos réelles, de gauche à droite : kit 20 m, kit développeur 60 m, appareil complet 60 m.](img/level-versions-photo.webp)
+
 Prenez le kit 20 m pour des seaux, cuves et puisards de quelques mètres où le millimètre compte. Prenez une version 60 m pour les silos hauts et les puits : le faisceau étroit évite les échos des parois.
 
 ## Câblage
@@ -52,6 +54,8 @@ L'unité 60 m est livrée non surmoulée : vous pouvez l'ouvrir et utiliser l'UA
 Suite : [Utiliser l'outil de niveau](level-tool).
 
 ## Conseils de montage
+
+![Pourquoi la lentille compte : la carte seule émet un faisceau large (à gauche) ; cornet et lentille le resserrent à environ 8° (à droite), d’où moins de faux échos sur les parois et échelles.](img/beam-wide-vs-narrow-3d.webp)
 
 - Montez le capteur perpendiculairement à la surface, loin du jet d'alimentation et de la paroi.
 - Gardez échelles, agitateurs et soudures hors du faisceau si possible, puis faites un apprentissage des faux échos pour le reste.
