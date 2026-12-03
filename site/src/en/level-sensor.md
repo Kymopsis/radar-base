@@ -25,6 +25,8 @@ the configuration tools run in Chrome or Edge and on Windows.
 | Supply | 3.3 V, 135 mA typical (use a 1 A supply) | 15–28 VDC, 0.5 W max | 3.3 V |
 | Mounting | Threaded lens radome | G1½ process thread, IP67 | G1½ lens thread |
 
+![Real photos, left to right: 20 m kit, 60 m developer kit, 60 m complete unit.](img/level-versions-photo.webp)
+
 Pick the 20 m kit for buckets, tanks and sumps a few metres deep where millimetres matter. Pick a 60 m version for
 tall silos and wells, where the narrow beam keeps echoes off the walls.
 
@@ -60,6 +62,8 @@ The 60 m unit ships unpotted, so you can also open it and use the board UART for
 Next: [Using the level tool](level-tool).
 
 ## Mounting tips
+
+![Why the lens matters: a bare board sends a wide beam (left); a horn and lens narrow it to about 8° (right), so tank walls and ladders return fewer false echoes.](img/beam-wide-vs-narrow-3d.webp)
 
 - Mount the sensor perpendicular to the surface, away from the inlet stream and the tank wall.
 - Keep ladders, agitators and weld seams out of the beam where you can, then run false-echo learning for the rest.

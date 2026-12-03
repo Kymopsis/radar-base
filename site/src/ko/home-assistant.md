@@ -8,6 +8,8 @@ group: Smart home
 Radar Base는 MQTT 디스커버리를 통해 Home Assistant에 자동으로 나타납니다. MQTT 브로커는 직접 사용하는 것을 씁니다.
 일반적으로는 Home Assistant의 **Mosquitto broker** 애드온을 씁니다. Kymopsis는 브로커도 클라우드도 운영하지 않으며, 데이터는 내 네트워크 밖으로 나가지 않습니다.
 
+![일반적인 재실 감지 설치: 천장에서 아래를 향하거나 벽에 설치.](img/scene-presence.webp)
+
 ## 준비물
 
 - **Mosquitto broker** 애드온과 **MQTT** 통합 구성요소가 있는 Home Assistant, 또는 직접 운영하는 다른 MQTT 브로커.

@@ -8,6 +8,8 @@ group: Smart home
 Radar Base 會透過 MQTT 自動探索出現在 Home Assistant 中。你使用自己的 MQTT 代理伺服器（broker），通常是 Home Assistant 裡的
 **Mosquitto broker** 附加元件。Kymopsis 不運行任何代理伺服器，也沒有雲端；資料不會離開你的網路。
 
+![常見的人體存在安裝方式：吸頂朝下，或裝在牆上。](img/scene-presence.webp)
+
 ## 你需要準備
 
 - 具備 **Mosquitto broker** 附加元件和 **MQTT** 整合的 Home Assistant，或你自己運行的其他 MQTT 代理伺服器。

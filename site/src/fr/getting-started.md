@@ -14,6 +14,8 @@ Ce guide vous mène de la boîte aux résultats radar en direct en 15 minutes en
 - Deux câbles USB : un pour Radar Base, un pour alimenter la carte porteuse du radar
 - Un ordinateur avec Chrome ou Edge (Windows, macOS, Linux ou ChromeOS)
 
+![La carte radar 60 GHz à antenne PCB (2T2R, 25 × 31,5 mm).](img/radar-board-photo.webp)
+
 ## 1. Préparer la carte porteuse du radar
 
 Retirez tous les cavaliers de l'embase série de la carte (J9) et de l'embase de démarrage P19 / GND / P12.
@@ -38,6 +40,8 @@ du radar.
 | GPIO6 | P19 | Sélection du démarrage |
 | GPIO12 | SPI CLK | Horloge des données brutes (usage données brutes uniquement) |
 | GPIO11 | SPI MOSI | Données brutes (n'utilisez pas MISO) |
+
+![Un Radar Base sur l’établi : le radar sur sa carte d’interface, câblé au contrôleur ESP32-S3.](img/radar-base-bench-photo.webp)
 
 Le radar est alimenté par sa propre carte porteuse (il consomme jusqu'à 600 mA environ). Ne l'alimentez jamais depuis la
 broche 3V3 de la carte du contrôleur.

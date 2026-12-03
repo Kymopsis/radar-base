@@ -13,6 +13,8 @@ description: Kymopsis レベル計ブラウザツールの使い方：UART ま�
 - **Windows アプリを使う** | 同じ機能。Chrome や Edge のない PC 向け。 | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![デモデータを表示中のレベル計ツール：距離、ピーク付きエコーカーブ、距離の推移。](img/level-tool-demo.webp)
+
 ## UART での最初の測定
 
 1. [レベル計ガイド](level-sensor)のとおりにボードを配線し、USB-TTL 変換器をパソコンに挿します。

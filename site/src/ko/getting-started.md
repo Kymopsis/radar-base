@@ -14,6 +14,8 @@ group: Start
 - USB 케이블 2개: 하나는 Radar Base용, 하나는 레이더 캐리어 보드 전원용
 - Chrome 또는 Edge가 있는 컴퓨터(Windows, macOS, Linux 또는 ChromeOS)
 
+![60 GHz PCB 안테나 레이더 보드 (2T2R, 25 × 31.5 mm).](img/radar-board-photo.webp)
+
 ## 1. 레이더 캐리어 보드 준비
 
 캐리어 보드의 시리얼 헤더(J9)와 P19 / GND / P12 부트 헤더에서 점퍼 캡을 모두 빼세요.
@@ -37,6 +39,8 @@ group: Start
 | GPIO6 | P19 | 부트 선택 |
 | GPIO12 | SPI CLK | 원시 데이터 클록(원시 데이터 용도에만) |
 | GPIO11 | SPI MOSI | 원시 데이터(MISO는 사용하지 않음) |
+
+![작업대 위의 Radar Base: 인터페이스 보드 위 레이더를 ESP32-S3 컨트롤러에 배선.](img/radar-base-bench-photo.webp)
 
 레이더는 자체 캐리어 보드에서 전원을 받습니다(최대 약 600 mA). 컨트롤러 보드의 3V3 핀으로 전원을 공급하지 마세요.
 

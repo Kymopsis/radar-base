@@ -14,6 +14,8 @@ Edge** (Web Serial). Without hardware, press **Demo data** to see how it works.
 - **Windows app instead** | Same functions, for PCs without Chrome or Edge. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![The level tool running its demo data: distance, echo curve with the peak marked, and the distance trend.](img/level-tool-demo.webp)
+
 ## First measurement over UART
 
 1. Wire the board as in the [level sensor guide](level-sensor) and plug the USB-to-TTL adapter into the computer.

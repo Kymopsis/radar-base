@@ -13,6 +13,8 @@ La [herramienta de nivel](/level/) funciona por completo en tu navegador: no se 
 - **Mejor la app de Windows** | Las mismas funciones, para PC sin Chrome ni Edge. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![La herramienta de nivel con datos de demostración: distancia, curva de eco con el pico marcado y tendencia de distancia.](img/level-tool-demo.webp)
+
 ## Primera medida por UART
 
 1. Cablea la placa como en la [guía del sensor de nivel](level-sensor) y conecta el adaptador USB-TTL al ordenador.

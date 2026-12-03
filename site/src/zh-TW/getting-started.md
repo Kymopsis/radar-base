@@ -14,6 +14,8 @@ group: Start
 - 兩條 USB 線：一條接 Radar Base，一條替雷達載板供電
 - 一台裝有 Chrome 或 Edge 的電腦（Windows、macOS、Linux 或 ChromeOS）
 
+![60 GHz PCB 天線雷達板（2T2R，25 × 31.5 mm）。](img/radar-board-photo.webp)
+
 ## 1. 準備雷達載板
 
 取下載板序列排針（J9）和 P19 / GND / P12 開機排針上的所有跳線帽。
@@ -37,6 +39,8 @@ group: Start
 | GPIO6 | P19 | 開機選擇 |
 | GPIO12 | SPI CLK | 原始資料時脈（僅原始資料用） |
 | GPIO11 | SPI MOSI | 原始資料（不要用 MISO） |
+
+![桌面上的 Radar Base：雷達裝在介面板上，接線到 ESP32-S3 控制板。](img/radar-base-bench-photo.webp)
 
 雷達由它自己的載板供電（最大約 600 mA）。千萬不要從控制板的 3V3 腳位替它供電。
 

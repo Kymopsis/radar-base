@@ -13,6 +13,8 @@ Lo [strumento livello](/level/) gira interamente nel tuo browser: non viene cari
 - **Meglio l'app per Windows** | Stesse funzioni, per PC senza Chrome o Edge. | https://github.com/Kymopsis/radar-level-sensor-gui/releases/latest
 [[/cards]]
 
+![Lo strumento di livello con i dati demo: distanza, curva d’eco con il picco segnato e andamento della distanza.](img/level-tool-demo.webp)
+
 ## Prima misura via UART
 
 1. Collega la scheda come nella [guida al sensore di livello](level-sensor) e inserisci l'adattatore USB-TTL nel computer.

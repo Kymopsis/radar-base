@@ -20,6 +20,8 @@ Guides de mise en route et outils navigateur pour les kits de développement rad
 
 Un radar FMCW 76–81 GHz pour mesurer sans contact le niveau de liquides et de solides dans les cuves, silos, puisards et puits, avec une zone morte de 6 cm. Le firmware de niveau est figé ; le kit est destiné à la mesure de niveau dans des cuves et récipients fermés.
 
+![Kits de niveau 80 GHz en 3D : à gauche la carte 60 m avec cornet et lentille PTFE, à droite la carte 20 m avec son radôme lentille, démontés et assemblés.](img/level-kits-3d.webp)
+
 - **Kit 20 m** : carte radar + radôme à lentille, ±2 mm sur notre banc, UART 3,3 V (adaptateur USB-TTL inclus).
 - **Unité complète 60 m** : grande lentille dans un boîtier métallique avec afficheur, ±4 mm, RS-485 Modbus RTU et 4–20 mA.
 - **Kit développeur 60 m** : même carte et grande lentille ; vous imprimez le boîtier. UART 3,3 V.
@@ -34,6 +36,8 @@ Un radar FMCW 76–81 GHz pour mesurer sans contact le niveau de liquides et de 
 Radar Base relie un module radar mmWave 60 GHz à votre ordinateur, à votre téléphone et à votre maison connectée.
 Le travail radar est fait par le radar sur sa propre puce ; Radar Base y charge des applis radar, transforme leurs
 résultats en un format JSON simple et les diffuse en USB et en Wi-Fi.
+
+![Modules radar 60 GHz en 3D, même échelle : à gauche la carte à antenne PCB utilisée avec Radar Base, à droite le module à antenne intégrée au boîtier (AiP).](img/radar-boards-3d.webp)
 
 [[cards]]
 - **Bien démarrer** | Du carton aux résultats en direct en 15 minutes environ : présence, gestes, respiration (expérimental, non médical). | getting-started

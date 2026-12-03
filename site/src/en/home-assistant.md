@@ -8,6 +8,8 @@ group: Smart home
 Radar Base appears in Home Assistant by itself through MQTT discovery. You use your own MQTT broker, usually the
 **Mosquitto broker** add-on in Home Assistant. Kymopsis runs no broker and no cloud; nothing leaves your network.
 
+![Typical presence mounting: on the ceiling looking down, or on a wall.](img/scene-presence.webp)
+
 ## What you need
 
 - Home Assistant with the **Mosquitto broker** add-on and the **MQTT** integration, or any other MQTT broker you run.

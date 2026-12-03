@@ -22,6 +22,8 @@ Un radar FMCW a 76–81 GHz che misura senza contatto la distanza da una superfi
 | Alimentazione | 3,3 V, 135 mA tipici (usa un alimentatore da 1 A) | 15–28 VCC, max 0,5 W | 3,3 V |
 | Montaggio | Radome con lente filettato | Filettatura di processo G1½, IP67 | Filettatura lente G1½ |
 
+![Foto reali, da sinistra: kit 20 m, kit di sviluppo 60 m, unità completa 60 m.](img/level-versions-photo.webp)
+
 Scegli il kit 20 m per secchi, serbatoi e pozzetti di pochi metri dove contano i millimetri. Scegli una versione 60 m per silos alti e pozzi: il fascio stretto tiene lontani gli echi delle pareti.
 
 ## Cablaggio
@@ -52,6 +54,8 @@ L'unità 60 m è spedita non resinata: puoi aprirla e usare la UART della scheda
 Avanti: [Usare lo strumento livello](level-tool).
 
 ## Consigli di montaggio
+
+![Perché conta la lente: la scheda nuda emette un fascio largo (sinistra); tromba e lente lo stringono a circa 8° (destra), così pareti e scale danno meno falsi echi.](img/beam-wide-vs-narrow-3d.webp)
 
 - Monta il sensore perpendicolare alla superficie, lontano dal getto di carico e dalla parete.
 - Tieni scale, agitatori e saldature fuori dal fascio quando puoi, poi usa l'apprendimento dei falsi echi per il resto.

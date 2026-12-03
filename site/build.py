@@ -80,6 +80,17 @@ def md(text):
         elif l.strip() in ("[[diagram]]", "[[wiring]]"):
             out.append((HERE / ("diagram.svg" if "diagram" in l else "wiring.svg")).read_text(encoding="utf-8"))
             i += 1
+        elif m := re.match(r"^!\[([^\]]*)\]\((img/[\w.-]+)\)$", l.strip()):
+            try:
+                from PIL import Image
+                w, h = Image.open(HERE / m.group(2)).size
+                wh = f' width="{w}" height="{h}"'
+            except ImportError:
+                wh = ""
+            cap = inline(m.group(1))
+            out.append(f'<figure><img src="../{m.group(2)}" alt="{html.escape(m.group(1))}"{wh} loading="lazy" decoding="async">'
+                       f'<figcaption>{cap}</figcaption></figure>')
+            i += 1
         elif m := re.match(r"^(#{1,3}) (.*)", l):
             n = len(m.group(1))
             slug = re.sub(r"[^\w]+", "-", m.group(2).lower()).strip("-")
@@ -214,6 +225,7 @@ def main():
     shutil.copy(HERE / "site.css", OUT / "site.css")
     shutil.copy(LOGO, OUT / "logo.svg")
     shutil.copy(HERE.parent / "pc-gui" / "assets" / "kymopsis-mark-favicon-192.png", OUT / "favicon.png")
+    shutil.copytree(HERE / "img", OUT / "img", dirs_exist_ok=True)       # guide photos and 3D renders
     shutil.copytree(HERE / "level", OUT / "level", dirs_exist_ok=True)   # 80 GHz level sensor browser tool (standalone page)
     shutil.copytree(APP / "i18n", OUT / "i18n", dirs_exist_ok=True)
     (OUT / "CNAME").write_text("radar.kymopsis.com\n", encoding="utf-8")
