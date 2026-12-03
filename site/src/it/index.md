@@ -5,7 +5,7 @@ description: Guide e strumenti da browser per i kit di sviluppo radar Kymopsis: 
 ---
 # Guide e strumenti radar nel browser
 
-Guide di configurazione e strumenti da browser per i kit di sviluppo radar Kymopsis: il **sensore di livello radar a 80 GHz** e il **Radar Base a 60 GHz** (presenza, gesti della mano, respirazione). Tutto gira nel tuo browser o nella tua rete.
+Guide di configurazione e strumenti da browser per i kit di sviluppo radar Kymopsis: il **sensore di livello radar a 80 GHz** e il **Radar a 60 GHz per presenza e gesti** (presenza, gesti della mano, respirazione). Tutto gira nel tuo browser o nella tua rete.
 
 ## Strumenti nel browser
 
@@ -31,7 +31,9 @@ Un radar FMCW a 76–81 GHz per misurare senza contatto il livello di liquidi e 
 - **Usare lo strumento livello** | Collegare, impostare la portata, apprendere i falsi echi, leggere Modbus, esportare CSV. | level-tool
 [[/cards]]
 
-## 60 GHz Radar Base
+## Radar a 60 GHz per presenza e gesti (Radar Base)
+
+Rileva persone, gesti della mano e respiro con un radar a 60 GHz e vedi i risultati sul computer, sul telefono o in Home Assistant. Radar Base è la scheda ESP32-S3 del kit che lo rende possibile.
 
 Radar Base collega un modulo radar mmWave a 60 GHz al tuo computer, al tuo telefono e alla tua smart home.
 Il lavoro radar lo fa il radar sul proprio chip; Radar Base vi carica le app radar, trasforma i loro risultati in un
