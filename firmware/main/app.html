@@ -21,8 +21,9 @@ h1{font-size:26px;line-height:1.25;color:var(--head);margin:6px 0 4px;letter-spa
 h2{font-size:15px;color:var(--head);margin:0}
 .lead{margin:0 0 20px;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#hs-nav,#hs-shop{white-space:nowrap}
-@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}.brand span{display:none}.top .in{gap:8px}#hs-nav,#hs-shop{padding:7px 10px}.top .lang{max-width:96px}}
+#hs-shop{white-space:nowrap}a.brand,a.brand:hover{text-decoration:none;cursor:pointer}
+.tnav{display:flex;gap:4px;margin-left:8px}.tnav[hidden]{display:none}.tnav a{color:var(--body,#334155);font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}.tnav a:hover{background:#f1f5f9;text-decoration:none}.tnav a.on{color:var(--blue,#2563eb);background:#eaf1ff}
+@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:22px}.brand span{display:none}.top .in{gap:8px;flex-wrap:wrap;row-gap:6px}.tnav{order:3;width:100%;margin:0 -4px;overflow-x:auto}.tnav a{padding:5px 10px;background:#f1f5f9}#hs-shop{padding:7px 10px}.top .lang{max-width:96px}}
 .task{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;width:100%}
 .task:hover{border-color:#b9cdfa;box-shadow:0 2px 4px rgba(15,23,42,.05),0 10px 28px rgba(11,92,255,.08);transform:translateY(-1px)}
 .task .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#eef4ff;color:var(--blue)}
@@ -96,9 +97,9 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .hfoot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:var(--sub)}.hfoot a{color:var(--sub)}
 </style></head><body>
 <header class="top"><div class="in">
- <div class="brand" onclick="go('home')"><img src="/logo.svg" alt="Kymopsis"><span>Radar Base</span></div>
- <div class="sp"></div>
- <a class="btn" id="hs-nav" href="/en/index.html" hidden data-i="nav.guides">Guides</a><a class="btn" id="hs-shop" href="https://kymopsis.com/?utm_source=radar-tool&amp;utm_medium=header&amp;utm_campaign=app" target="_blank" rel="noopener" hidden data-i="nav.shop">Shop ↗</a>
+ <a class="brand" id="brand" href="/" onclick="if(!HOSTED){go('home');return false}"><img src="/logo.svg" alt="Kymopsis"><span id="brandt">Radar Base</span></a>
+ <nav class="tnav" id="hs-tnav" hidden><a id="hs-nav" href="/en/index.html" data-i="nav.guides">Guides</a><a class="on" href="/app/" onclick="go('home');return false" data-i="nav.app">Radar Base app</a><a href="/level/" data-i="nav.level">Level sensor tool</a></nav>
+ <div class="sp"></div><a class="btn" id="hs-shop" href="https://kymopsis.com/?utm_source=radar-tool&amp;utm_medium=header&amp;utm_campaign=app" target="_blank" rel="noopener" hidden data-i="nav.shop">Shop ↗</a>
  <span class="chip" id="conn"><span class="dot" id="cdot"></span><span id="ctext" data-i="conn.wait">Connecting…</span></span>
  <button class="btn pri" id="usbbtn" hidden onclick="Link.open()" data-i="usb.connect">Connect USB</button>
  <select class="lang" id="lang" aria-label="Language"></select>
@@ -381,7 +382,7 @@ Object.assign(EN,{'conn.wait':'Connecting…','conn.live':'Connected','conn.off'
  'fw':'Firmware {v}','dev.board':'Board','board.unknown':'Unknown board, angles not calibrated','board.other':'Other board','bt.idle':'Ready','bt.waiting':'Connect a module','bt.flashing':'Writing\u2026','bt.swap':'Remove this module','bt.count':'{done} modules \u00b7 {pass} PASS \u00b7 {fail} FAIL \u00b7 last {s} s','mq.st.on':'Connected to {host}. Home Assistant discovery sent.','mq.st.try':'Connecting to {host}\u2026','mq.st.wifi':'Waits for the home Wi-Fi, then connects to {host}.','mq.st.off':'Off.','usb.connect':'Connect USB','nav.guides':'Guides','usb.space':'Over USB, network names and passwords cannot contain spaces. Use Wi-Fi for those.','usb.nofiles':'Managing files needs Wi-Fi: open the app from Radar Base itself.','v.range':'Floor area shown (± from the radar)','v.range.side':'Distance shown','st.near':'Nearest person','leg.you':'Radar','leg.p':'Person','leg.trail':'Trail'});
 let T=EN,LANG='en';
 function t(k,v){let s=T[k]??EN[k]??k;if(v)for(const a in v)s=s.replace('{'+a+'}',v[a]);return s}
-function applyI18n(){document.querySelectorAll('[data-i]').forEach(e=>{const s=T[e.dataset.i];if(s!=null)e.innerHTML=s});document.documentElement.lang=LANG;const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';refresh()}
+function applyI18n(){document.querySelectorAll('[data-i]').forEach(e=>{const s=T[e.dataset.i];if(s!=null)e.innerHTML=s});document.documentElement.lang=LANG;const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';if(HOSTED){$('brandt').textContent=T['site.brand']||'Radar guides & tools';$('brand').href=$('hs-nav').href='/'+LANG+'/index.html'}refresh()}
 async function setLang(code,save){ /* save=1 only for a manual pick, so the device language keeps deciding otherwise */
  if(code==='en'){T=EN}else{try{const r=await fetch('/i18n/'+code+'.json');T=Object.assign({},EN,await r.json())}catch(e){T=EN;code='en'}}
  LANG=code;if(save)try{localStorage.setItem('kym.lang',code)}catch(e){}$('lang').value=code;if($('lang2'))$('lang2').value=code;applyI18n()}
@@ -462,7 +463,7 @@ function setupInstall(){if(!HOSTED||!INSTALL_READY)return;if(!('serial' in navig
  w.setAttribute('manifest','/firmware/manifest.json');b.parentNode.insertBefore(w,b);b.setAttribute('slot','activate');w.appendChild(b);
  const sc=document.createElement('script');sc.type='module';sc.src='https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module';document.head.appendChild(sc)}
 function hostedView(live){if(!HOSTED)return;setupInstall();$('hosted').hidden=live;$('board-home').hidden=!live;$('conn').hidden=!live;document.querySelectorAll('a[href="/tools"]').forEach(a=>a.hidden=true);
- const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';const h=$('hs-nav');if(h){h.hidden=false;h.href='/'+LANG+'/index.html'};const sh=$('hs-shop');if(sh)sh.hidden=false}
+ const g=$('hs-guides');if(g)g.href='/'+LANG+'/index.html';const h=$('hs-nav');if(h)h.href='/'+LANG+'/index.html';$('hs-tnav').hidden=false;$('brand').href='/'+LANG+'/index.html';const sh=$('hs-shop');if(sh)sh.hidden=false}
 Link.tf32=function(type,u32){return this.tf(type,u32)};
 Link.tfF=function(type,f){const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f,true);return this.tf(type,d.getUint32(0,true))};
 
