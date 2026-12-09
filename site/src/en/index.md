@@ -84,6 +84,16 @@ one simple JSON format, and serves them over USB and Wi-Fi.
 | Batch flashing: PASS / FAIL, counter, CSV log | - | Yes |
 | Board profile set at the factory | - | Yes |
 
+## Radar calculators
+
+Free browser calculators on kymopsis.com, with live plots and no sign-up:
+
+| Question | Calculator |
+|---|---|
+| What range resolution and maximum range does an FMCW chirp give? | [FMCW radar calculator](https://kymopsis.com/tools/fmcw-radar-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+| How far can a radar see a target, and with what SNR? | [Radar range equation calculator](https://kymopsis.com/tools/radar-range-equation-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+| What beamwidth and field of view does an antenna array give? | [Radar angle resolution calculator](https://kymopsis.com/tools/radar-angle-resolution-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+
 ## Get the hardware
 
 | Kit | Where |
