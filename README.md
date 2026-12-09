@@ -42,6 +42,20 @@ with this open firmware. See the "Dev-kit flashing" guide.
 
 Breathing and heart rate are for wellness use only, not for medical use.
 
+## Radar calculators and learning code
+
+Planning a chirp or a mounting distance? These free browser calculators draw live plots and need no sign-up:
+
+| Question | Calculator |
+|---|---|
+| What range resolution, maximum range and maximum velocity does an FMCW chirp give? | [FMCW radar calculator](https://kymopsis.com/tools/fmcw-radar-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-base) |
+| How far can a radar see a person or a car, and with what SNR? | [Radar range equation calculator](https://kymopsis.com/tools/radar-range-equation-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-base) |
+| What beamwidth and field of view does a 1T2R, 2T2R or 2T4R antenna array give? | [Radar angle resolution calculator](https://kymopsis.com/tools/radar-angle-resolution-calculator/?utm_source=github&utm_medium=readme&utm_campaign=radar-base) |
+
+To see how the signal processing works, [radar-basics-sim](https://github.com/Kymopsis/radar-basics-sim) is a small
+Python FMCW simulator with one worked example per chapter of our
+[Radar Principles series](https://kymopsis.com/series/radar-principles/?utm_source=github&utm_medium=readme&utm_campaign=radar-base).
+
 ## License
 
 Code: MIT (see `LICENSE`). Guides and documentation in `site/` and the `.md` files: CC BY 4.0 (see `site/LICENSE`).
