@@ -184,7 +184,7 @@ def page_html(lang, page, langs_built, root=False):
 <div class="wrap"><button class="tocbtn" type="button" onclick="document.body.classList.toggle('tocopen')">{html.escape(u['contents'])}</button>
 <nav class="side"><a href="index.html"{' class=on' if page == 'index' else ''}>{html.escape(u['overview'])}</a>{nav}</nav>
 <main>{note}{md(body)}{buy}</main></div>
-<footer><span>© Kymopsis</span><span>{html.escape(u['no_cloud'])}</span><a href="{store("/", "footer", page)}">{html.escape(u['shop'])}: kymopsis.com</a><a href="{store("/blog/", "footer", page)}">{html.escape(u['f.blog'])}</a><a href="{store("/contact/", "footer", page)}">{html.escape(u['f.contact'])}</a><a href="{store("/b2b/", "footer", page)}">B2B</a></footer>
+<footer><span>© Kymopsis</span><span>{html.escape(u['no_cloud'])}</span><a href="{store("/", "footer", page)}">{html.escape(u['shop'])}: kymopsis.com</a><a href="{store("/tools/", "footer", page)}#radar-tools">{html.escape(u['f.calc'])}</a><a href="{store("/blog/", "footer", page)}">{html.escape(u['f.blog'])}</a><a href="{store("/contact/", "footer", page)}">{html.escape(u['f.contact'])}</a><a href="{store("/b2b/", "footer", page)}">B2B</a></footer>
 </body></html>"""
 
 

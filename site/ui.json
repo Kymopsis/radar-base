@@ -23,6 +23,7 @@
     "buy.base": "60 GHz presence & gesture radar dev kit",
     "buy.text": "Prices, versions and shipping are on the Kymopsis store. Volume or custom firmware: B2B.",
     "buy.cta": "View the product",
+    "f.calc": "Radar calculators",
     "f.blog": "Blog",
     "f.contact": "Contact"
   },
@@ -50,6 +51,7 @@
     "buy.base": "60 GHz 人体存在与手势雷达开发套件",
     "buy.text": "价格、版本和运费见 Kymopsis 商城。批量或定制固件：B2B。",
     "buy.cta": "查看商品",
+    "f.calc": "雷达计算器",
     "f.blog": "博客",
     "f.contact": "联系我们"
   }

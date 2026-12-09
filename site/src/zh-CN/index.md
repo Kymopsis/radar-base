@@ -81,6 +81,16 @@ Radar Base 把 60 GHz 毫米波雷达模块连接到你的电脑、手机和智�
 | 批量写入：PASS / FAIL、计数器、CSV 日志 | - | 是 |
 | 出厂设置板型配置 | - | 是 |
 
+## 雷达计算器
+
+kymopsis.com 上的免费在线计算器，带实时曲线，无需注册（页面为英文）：
+
+| 问题 | 计算器 |
+|---|---|
+| 一个 FMCW 扫频的距离分辨率和最大量程是多少？ | [FMCW 雷达计算器](https://kymopsis.com/tools/fmcw-radar-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+| 雷达能看多远，信噪比是多少？ | [雷达方程计算器](https://kymopsis.com/tools/radar-range-equation-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+| 天线阵列的波束宽度和视场是多少？ | [雷达角度分辨率计算器](https://kymopsis.com/tools/radar-angle-resolution-calculator/?utm_source=radar-site&utm_medium=docs&utm_campaign=calculators) |
+
 ## 购买硬件
 
 | 套件 | 在哪里 |
