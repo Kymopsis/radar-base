@@ -6,6 +6,8 @@ the logo, so the hosted app works over USB (Web Serial). No vendor or chip names
 Layout: / = English overview in the guide layout (redirects to the visitor's language: a manual pick saved in
 localStorage first, then the browser language), /<lang>/<page>.html = guides, /app/ = web app, /level/ = 80 GHz
 level sensor browser tool (site/level, standalone page with its own i18n/ packs).
+Also writes robots.txt, sitemap.xml (hreflang alternates), llms.txt and JSON-LD (WebSite on the overview, TechArticle on
+guides, SoftwareApplication on /app/ and /level/; the publisher @id is the store's Organization).
 
 usage: python site/build.py
 """
@@ -170,6 +172,17 @@ def page_html(lang, page, langs_built, root=False):
     kind = "level" if meta.get("group") == "Level sensor" else ("base" if page != "index" else "")
     buy = (f'<div class="buy"><div><b>{html.escape(u["buy." + kind])}</b><span>{html.escape(u["buy.text"])}</span></div>'
            f'<a class="btn pri" href="{store(PRODUCT[kind], "cta", page)}">{html.escape(u["buy.cta"])} ↗</a></div>') if kind else ""
+    title = meta.get("title", "Radar Base")
+    pub = {"@type": "Organization", "@id": f"{STORE}/#organization", "name": "Kymopsis", "url": STORE}
+    web = {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Kymopsis radar guides and browser tools",
+           "publisher": pub}
+    if page == "index":
+        ld = {"@context": "https://schema.org", **web, "description": meta.get("description", u["desc"]), "inLanguage": lang}
+    else:
+        ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": meta.get("description", u["desc"]),
+              "url": href(lang), "mainEntityOfPage": href(lang), "inLanguage": lang, "author": pub, "publisher": pub,
+              "isPartOf": {"@id": f"{SITE}/#website"}}
+    jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     tnav = (f'<nav class="tnav"><a class="on" href="index.html">{html.escape(u["nav.guides"])}</a>'
             f'<a href="/app/">{html.escape(u["nav.app"])}</a><a href="/level/">{html.escape(u["nav.level"])}</a></nav>')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -177,6 +190,7 @@ def page_html(lang, page, langs_built, root=False):
 <meta name="description" content="{desc}"><link rel="canonical" href="{href(lang)}">
 <link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../site.css">
 {alts}
+{jsonld}
 </head><body>
 <header class="top"><div class="in"><a class="brand" href="index.html"><img src="../logo.svg" alt="Kymopsis"><span>{html.escape(u['brand'])}</span></a>
 {tnav}<div class="sp"></div><a class="btn shop" href="{store("/", "header", page)}">{html.escape(u["shop"])} ↗</a>
@@ -186,6 +200,55 @@ def page_html(lang, page, langs_built, root=False):
 <main>{note}{md(body)}{buy}</main></div>
 <footer><span>© Kymopsis</span><span>{html.escape(u['no_cloud'])}</span><a href="{store("/", "footer", page)}">{html.escape(u['shop'])}: kymopsis.com</a><a href="{store("/tools/", "footer", page)}#radar-tools">{html.escape(u['f.calc'])}</a><a href="{store("/blog/", "footer", page)}">{html.escape(u['f.blog'])}</a><a href="{store("/contact/", "footer", page)}">{html.escape(u['f.contact'])}</a><a href="{store("/b2b/", "footer", page)}">B2B</a></footer>
 </body></html>"""
+
+
+def software(name, path, desc):
+    """SoftwareApplication JSON-LD for a browser tool page; the publisher @id is the store's Organization."""
+    ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "url": f"{SITE}{path}", "description": desc,
+          "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome or Edge (Web Serial)",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "publisher": {"@type": "Organization", "@id": f"{STORE}/#organization", "name": "Kymopsis", "url": STORE},
+          "isPartOf": {"@id": f"{SITE}/#website"}}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+APP_LD = software("Kymopsis Radar Base web app", "/app/",
+                  "Web app for the Kymopsis 60 GHz Radar Base over USB (Web Serial): live presence, gesture and breathing data, "
+                  "firmware install and settings. Runs in the browser, no cloud.")
+LEVEL_LD = software("Kymopsis 80 GHz radar level sensor browser tool", "/level/",
+                    "Read and configure the Kymopsis 80 GHz radar level sensor in Chrome or Edge over USB: UART for the radar board, "
+                    "RS-485 Modbus RTU for the 60 m complete unit. No install.")
+
+
+def discovery(built):
+    """robots.txt, sitemap.xml (with hreflang alternates) and llms.txt for the site root."""
+    href = lambda c, page: f"{SITE}/" if page == "index" and c == "en" else f"{SITE}/{c}/{page}.html"
+    rows = []
+    for page in ORDER:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{href(c, page)}"/>' for c in built)
+        rows += [f"<url><loc>{href(c, page)}</loc>{alts}</url>" for c in built]
+    rows += [f"<url><loc>{SITE}/app/</loc></url>", f"<url><loc>{SITE}/level/</loc></url>"]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                     'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    m, _, _ = load("en", "index")
+    out = ["# Kymopsis radar guides and browser tools", "", "> " + m.get("description", UI["en"]["desc"]) +
+           " This site belongs to Kymopsis (" + STORE + "), which sells the kits.", "",
+           "## Browser tools",
+           f"- [Radar Base web app]({SITE}/app/): live presence, gesture and breathing data from the 60 GHz Radar Base over USB, firmware install and settings.",
+           f"- [80 GHz radar level sensor tool]({SITE}/level/): read and configure the level sensor over USB (UART or RS-485 Modbus RTU).", "",
+           "## Guides (English)"]
+    for page in ORDER[1:]:
+        pm, _, _ = load("en", page)
+        out.append(f"- [{pm.get('title', page)}]({href('en', page)})" + (f": {pm['description']}" if pm.get("description") else ""))
+    out += ["", "## Languages", "Every guide is also published in: " + ", ".join(f"{LANGS[c]} ({SITE}/{c}/index.html)" for c in built if c != "en") + ".", "",
+            "## Products and related pages",
+            f"- [80 GHz radar level sensor development kit]({STORE}{PRODUCT['level']})",
+            f"- [60 GHz ceiling presence radar development kit]({STORE}{PRODUCT['base']})",
+            f"- [Free RF and radar calculators]({STORE}/tools/)",
+            f"- [Kymopsis llms.txt]({STORE}/llms.txt)",
+            "- The kits are development kits for engineering and laboratory use, not certified consumer devices and not medical devices.", ""]
+    (OUT / "llms.txt").write_text("\n".join(out), encoding="utf-8")
 
 
 ROOT_REDIRECT = """<script>(function(){var L=%s,s=null;try{s=localStorage.getItem('kym.lang')}catch(e){}
@@ -218,7 +281,7 @@ def main():
     app = (APP / "app.html").read_text(encoding="utf-8")
     head = ('<link rel="icon" href="/favicon.png"><meta name="description" content="Kymopsis 60 GHz Radar Base: '
             'web app over USB, open firmware, Home Assistant, ESPHome and JSON guides. No cloud.">'
-            '<link rel="canonical" href="https://radar.kymopsis.com/app/">')
+            '<link rel="canonical" href="https://radar.kymopsis.com/app/">' + APP_LD)
     app = app.replace("</title>", "</title>" + head, 1) if "</title>" in app else app.replace("<head>", "<head>" + head, 1)
     (OUT / "app").mkdir(exist_ok=True)
     (OUT / "app" / "index.html").write_text(app, encoding="utf-8")
@@ -227,7 +290,10 @@ def main():
     shutil.copy(HERE.parent / "pc-gui" / "assets" / "kymopsis-mark-favicon-192.png", OUT / "favicon.png")
     shutil.copytree(HERE / "img", OUT / "img", dirs_exist_ok=True)       # guide photos and 3D renders
     shutil.copytree(HERE / "level", OUT / "level", dirs_exist_ok=True)   # 80 GHz level sensor browser tool (standalone page)
+    lvl = OUT / "level" / "index.html"
+    lvl.write_text(lvl.read_text(encoding="utf-8").replace("</head>", LEVEL_LD + "</head>", 1), encoding="utf-8")
     shutil.copytree(APP / "i18n", OUT / "i18n", dirs_exist_ok=True)
+    discovery(built)
     (OUT / "CNAME").write_text("radar.kymopsis.com\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     n = sum(1 for _ in OUT.rglob("*.html"))
