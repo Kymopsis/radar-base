@@ -23,7 +23,7 @@ Un radar FMCW 76–81 GHz pour mesurer sans contact le niveau de liquides et de 
 ![Kits de niveau 80 GHz en 3D : à gauche la carte 60 m avec cornet et lentille PTFE, à droite la carte 20 m avec son radôme lentille, démontés et assemblés.](img/level-kits-3d.webp)
 
 - **Kit 20 m** : carte radar + radôme à lentille, ±2 mm sur notre banc, UART 3,3 V (adaptateur USB-TTL inclus).
-- **Unité complète 60 m** : grande lentille dans un boîtier métallique avec afficheur, ±4 mm, RS-485 Modbus RTU et 4–20 mA.
+- **Unité complète 60 m** : grande lentille dans un boîtier en aluminium avec afficheur, ±4 mm, RS-485 Modbus RTU et 4–20 mA.
 - **Kit développeur 60 m** : même carte et grande lentille ; vous imprimez le boîtier. UART 3,3 V.
 
 [[cards]]

@@ -17,12 +17,12 @@ the configuration tools run in Chrome or Edge and on Windows.
 
 | | 20 m kit | 60 m complete unit | 60 m developer kit |
 |---|---|---|---|
-| What you get | Radar board, lens radome, USB-to-TTL adapter and wires | Board behind a large lens in a metal housing, built-in display | Same board and large lens; you print the housing from our STL |
+| What you get | Radar board, lens radome, USB-to-TTL adapter and wires | Board behind a large lens in a aluminium-alloy housing, built-in display | Same board and large lens; you print the housing from our STL |
 | Range | 15 m typical, 20 m standard, up to 30 m with the lens | Up to 60 m | Depends on your housing and alignment |
 | Accuracy (our bench) | ±2 mm | ±4 mm | - |
 | Beam | 100° × 80° bare board, narrowed by the lens | 8° | 8° |
 | Output | 3.3 V UART, 115200 baud | RS-485 Modbus RTU, 4–20 mA, display | 3.3 V UART, 115200 baud |
-| Supply | 3.3 V, 135 mA typical (use a 1 A supply) | 15–28 VDC, 0.5 W max | 3.3 V |
+| Supply | 3.3 V, 135 mA typical (use a 1 A supply) | 22–24 VDC, 0.5 W max | 3.3 V |
 | Mounting | Threaded lens radome | G1½ process thread, IP67 | G1½ lens thread |
 
 ![Real photos, left to right: 20 m kit, 60 m developer kit, 60 m complete unit.](img/level-versions-photo.webp)
@@ -43,11 +43,11 @@ tall silos and wells, where the narrow beam keeps echoes off the walls.
 
 Settings: 115200 baud, 8N1. If nothing arrives, check that TX and RX are crossed and the adapter is at 3.3 V, not 5 V.
 
-**60 m complete unit (RS-485).** Power the unit from 15–28 VDC (24 VDC nominal). Wire a USB-to-RS-485 adapter to
-the left pair (A, B) of the signal terminal block. Default: 9600 baud, 8N1, address 1. No reply: swap A and B.
+**60 m complete unit (RS-485).** Power the unit from 22–24 VDC (24 VDC nominal). Wire a USB-to-RS-485 adapter to
+the left pair (485+, 485−) of the signal terminal block. Default: 9600 baud, 8N1, address 1. No reply: swap 485+ and 485−.
 Distance, level and fill are 32-bit float input registers (Modbus function 04); the register map is in the
 [protocol notes](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/protocol.md). The 4–20 mA output
-carries the level on its own terminal pair.
+carries the level on its own terminal pair. Display menu (language, units, display mode): see the [display menu guide](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/display-menu.md).
 
 The 60 m unit ships unpotted, so you can also open it and use the board UART for the full settings and echo curve.
 
