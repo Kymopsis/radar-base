@@ -14,12 +14,12 @@ Um radar FMCW de 76–81 GHz que mede sem contato a distância até uma superfí
 
 | | Kit de 20 m | Unidade completa de 60 m | Kit de desenvolvedor de 60 m |
 |---|---|---|---|
-| Inclui | Placa de radar, radome com lente, adaptador USB-TTL e fios | Placa atrás de uma lente grande, caixa metálica, display integrado | A mesma placa e lente grande; você imprime a caixa com o nosso STL |
+| Inclui | Placa de radar, radome com lente, adaptador USB-TTL e fios | Placa atrás de uma lente grande, caixa de alumínio, display integrado | A mesma placa e lente grande; você imprime a caixa com o nosso STL |
 | Alcance | 15 m típico, 20 m padrão, até 30 m com a lente | Até 60 m | Depende da sua caixa e alinhamento |
 | Precisão (nossa bancada) | ±2 mm | ±4 mm | - |
 | Feixe | 100° × 80° placa sozinha, mais estreito com a lente | 8° | 8° |
 | Saída | UART de 3,3 V, 115200 baud | RS-485 Modbus RTU, 4–20 mA, display | UART de 3,3 V, 115200 baud |
-| Alimentação | 3,3 V, 135 mA típico (use fonte de 1 A) | 15–28 VCC, 0,5 W máx. | 3,3 V |
+| Alimentação | 3,3 V, 135 mA típico (use fonte de 1 A) | 22–24 VCC, 0,5 W máx. | 3,3 V |
 | Montagem | Radome com lente rosqueado | Rosca de processo G1½, IP67 | Rosca de lente G1½ |
 
 ![Fotos reais, da esquerda para a direita: kit de 20 m, kit de desenvolvimento de 60 m, unidade completa de 60 m.](img/level-versions-photo.webp)
@@ -39,7 +39,7 @@ Escolha o kit de 20 m para baldes, tanques e poços de poucos metros, onde os mi
 
 Configuração: 115200 baud, 8N1. Se nada chegar, verifique se TX e RX estão cruzados e se o adaptador está em 3,3 V, não em 5 V.
 
-**Unidade completa de 60 m (RS-485).** Alimente a unidade com 15–28 VCC (24 VCC nominal). Ligue um adaptador USB-RS-485 ao par da esquerda (A, B) do borne de sinal. Padrão: 9600 baud, 8N1, endereço 1. Sem resposta: troque A e B. Distância, nível e enchimento são registradores de entrada float de 32 bits (função Modbus 04); o mapa de registradores está nas [notas de protocolo](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/protocol.md). A saída de 4–20 mA fornece o nível em um par de bornes próprio.
+**Unidade completa de 60 m (RS-485).** Alimente a unidade com 22–24 VCC (24 VCC nominal). Ligue um adaptador USB-RS-485 ao par da esquerda (485+, 485−) do borne de sinal. Padrão: 9600 baud, 8N1, endereço 1. Sem resposta: troque 485+ e 485−. Distância, nível e enchimento são registradores de entrada float de 32 bits (função Modbus 04); o mapa de registradores está nas [notas de protocolo](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/protocol.md). A saída de 4–20 mA fornece o nível em um par de bornes próprio. Menu do display (idioma, unidades, modo de exibição): veja o [guia do menu do display](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/display-menu.md) (em inglês).
 
 A unidade de 60 m é enviada sem encapsulamento, então você pode abri-la e usar a UART da placa para todas as configurações e a curva de eco.
 

@@ -14,12 +14,12 @@ Un radar FMCW 76–81 GHz qui mesure sans contact la distance jusqu'à une surfa
 
 | | Kit 20 m | Unité complète 60 m | Kit développeur 60 m |
 |---|---|---|---|
-| Contenu | Carte radar, radôme à lentille, adaptateur USB-TTL et câbles | Carte derrière une grande lentille, boîtier métallique, afficheur intégré | Même carte et grande lentille ; boîtier à imprimer à partir de notre STL |
+| Contenu | Carte radar, radôme à lentille, adaptateur USB-TTL et câbles | Carte derrière une grande lentille, boîtier en aluminium, afficheur intégré | Même carte et grande lentille ; boîtier à imprimer à partir de notre STL |
 | Portée | 15 m typique, 20 m standard, jusqu'à 30 m avec la lentille | Jusqu'à 60 m | Selon votre boîtier et l'alignement |
 | Précision (notre banc) | ±2 mm | ±4 mm | - |
 | Faisceau | 100° × 80° carte nue, resserré par la lentille | 8° | 8° |
 | Sortie | UART 3,3 V, 115200 bauds | RS-485 Modbus RTU, 4–20 mA, afficheur | UART 3,3 V, 115200 bauds |
-| Alimentation | 3,3 V, 135 mA typique (alimentation de 1 A) | 15–28 VCC, 0,5 W max | 3,3 V |
+| Alimentation | 3,3 V, 135 mA typique (alimentation de 1 A) | 22–24 VCC, 0,5 W max | 3,3 V |
 | Montage | Radôme à lentille fileté | Filetage process G1½, IP67 | Filetage de lentille G1½ |
 
 ![Photos réelles, de gauche à droite : kit 20 m, kit développeur 60 m, appareil complet 60 m.](img/level-versions-photo.webp)
@@ -39,7 +39,7 @@ Prenez le kit 20 m pour des seaux, cuves et puisards de quelques mètres où le 
 
 Réglages : 115200 bauds, 8N1. Si rien n'arrive, vérifiez que TX et RX sont croisés et que l'adaptateur est en 3,3 V et non en 5 V.
 
-**Unité complète 60 m (RS-485).** Alimentez l'unité en 15–28 VCC (24 VCC nominal). Reliez un adaptateur USB-RS-485 à la paire de gauche (A, B) du bornier signal. Par défaut : 9600 bauds, 8N1, adresse 1. Pas de réponse : inversez A et B. Distance, niveau et taux de remplissage sont des registres d'entrée float 32 bits (fonction Modbus 04) ; la table des registres est dans les [notes de protocole](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/protocol.md). La sortie 4–20 mA porte le niveau sur sa propre paire de bornes.
+**Unité complète 60 m (RS-485).** Alimentez l'unité en 22–24 VCC (24 VCC nominal). Reliez un adaptateur USB-RS-485 à la paire de gauche (485+, 485−) du bornier signal. Par défaut : 9600 bauds, 8N1, adresse 1. Pas de réponse : inversez 485+ et 485−. Distance, niveau et taux de remplissage sont des registres d'entrée float 32 bits (fonction Modbus 04) ; la table des registres est dans les [notes de protocole](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/protocol.md). La sortie 4–20 mA porte le niveau sur sa propre paire de bornes. Menu d'affichage (langue, unités, mode d'affichage) : voir le [guide du menu d'affichage](https://github.com/Kymopsis/radar-level-sensor-gui/blob/main/docs/display-menu.md) (en anglais).
 
 L'unité 60 m est livrée non surmoulée : vous pouvez l'ouvrir et utiliser l'UART de la carte pour tous les réglages et la courbe d'écho.
 

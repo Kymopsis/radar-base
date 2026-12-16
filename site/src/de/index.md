@@ -23,7 +23,7 @@ Ein 76–81-GHz-FMCW-Radar für die berührungslose Füllstandsmessung von Flüs
 ![80-GHz-Füllstandkits in 3D: links die 60-m-Platine mit Horn und PTFE-Linse, rechts die 20-m-Platine mit Linsenradom, jeweils zerlegt und montiert.](img/level-kits-3d.webp)
 
 - **20-m-Kit**: Radarplatine + Linsen-Radom, ±2 mm auf unserem Prüfstand, 3,3-V-UART (USB-TTL-Adapter dabei).
-- **60-m-Komplettgerät**: große Linse im Metallgehäuse mit Display, ±4 mm, RS-485 Modbus RTU und 4–20 mA.
+- **60-m-Komplettgerät**: große Linse im Aluminiumgehäuse mit Display, ±4 mm, RS-485 Modbus RTU und 4–20 mA.
 - **60-m-Entwicklerkit**: dieselbe Platine und große Linse; das Gehäuse drucken Sie selbst. 3,3-V-UART.
 
 [[cards]]

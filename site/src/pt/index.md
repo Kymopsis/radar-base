@@ -23,7 +23,7 @@ Um radar FMCW de 76–81 GHz para medir sem contato o nível de líquidos e sól
 ![Kits de nível de 80 GHz em 3D: à esquerda a placa de 60 m com corneta e lente de PTFE, à direita a de 20 m com o radome de lente, desmontados e montados.](img/level-kits-3d.webp)
 
 - **Kit de 20 m**: placa de radar + radome com lente, ±2 mm na nossa bancada, UART de 3,3 V (adaptador USB-TTL incluído).
-- **Unidade completa de 60 m**: lente grande em caixa metálica com display, ±4 mm, RS-485 Modbus RTU e 4–20 mA.
+- **Unidade completa de 60 m**: lente grande em caixa de alumínio com display, ±4 mm, RS-485 Modbus RTU e 4–20 mA.
 - **Kit de desenvolvedor de 60 m**: a mesma placa e lente grande; você imprime a caixa. UART de 3,3 V.
 
 [[cards]]

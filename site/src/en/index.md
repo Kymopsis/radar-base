@@ -25,7 +25,7 @@ A 76–81 GHz FMCW radar for non-contact liquid and solid level in tanks, silos,
 ![80 GHz level kits in 3D: the 60 m board with horn and PTFE lens (left) and the 20 m board with its lens radome (right), each apart and assembled.](img/level-kits-3d.webp)
 
 - **20 m kit**: radar board + lens radome, ±2 mm on our bench, 3.3 V UART (USB-to-TTL adapter included).
-- **60 m complete unit**: large lens in a metal housing with display, ±4 mm, RS-485 Modbus RTU and 4–20 mA.
+- **60 m complete unit**: large lens in a aluminium-alloy housing with display, ±4 mm, RS-485 Modbus RTU and 4–20 mA.
 - **60 m developer kit**: the same board and large lens; you print the housing. 3.3 V UART.
 
 [[cards]]
