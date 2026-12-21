@@ -288,7 +288,7 @@ function fillBaud(){const s=$("baud");s.innerHTML="";(isMB()?[9600,19200,38400,5
  document.querySelectorAll(".mbonly").forEach(e=>e.style.display=isMB()?"":"none");
  document.querySelectorAll(".uo").forEach(e=>e.disabled=isMB());$("echoPanel").style.display=isMB()?"none":"";
  tab(isMB()?"t-mb":"t-meas");
- $("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter at 3.3 V: TXD → RX0, RXD → TX0, GND → GND. 115200 baud.")}
+ $("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter (3.3 V logic): connect only TXD → RX0, RXD → TX0 and GND → GND; leave the adapter's power pin unconnected. 115200 baud.")}
 async function connect(){
  if(running){return disconnect()}
  if(!("serial" in navigator)){$("nows").style.display="block";return}
@@ -300,7 +300,7 @@ async function connect(){
  status(isMB()?"ok":"warn",stConn+(isMB()?"":" · "+L("waiting for reply")));$("cbtn").textContent=L("Disconnect");$("iface").disabled=true;$("demo").disabled=true;log("Connected @ "+baud);
  readLoop();
  if(isMB())pollLoop();else{setTimeout(()=>set8(A.WAVE,$("stream").checked?1:0,"Echo curve streaming "+($("stream").checked?"on":"off")),150);
-  setTimeout(()=>{pending={ok:false};query(T.GET8,A.ADDR);setTimeout(()=>{if(!running)return;if(pending.ok){status("ok",stConn);log("✓ Board answered")}else{status("warn",L("No reply - check TX/RX crossing, 3.3 V and baud"));log("⚠ No reply to the address query")}},1500)},700)}}
+  setTimeout(()=>{pending={ok:false};query(T.GET8,A.ADDR);setTimeout(()=>{if(!running)return;if(pending.ok){status("ok",stConn);log("✓ Board answered")}else{status("warn",L("No reply - check TX/RX crossing, GND and baud"));log("⚠ No reply to the address query")}},1500)},700)}}
 async function readLoop(){
  while(running&&port&&port.readable){reader=port.readable.getReader();
   try{for(;;){const {value,done}=await reader.read();if(done)break;if(value){if(isMB())mbFeed(value);else feed(value)}}}
@@ -364,7 +364,7 @@ async function setLang(code,save){
  document.documentElement.lang=code;$("lang").value=code;
  $("nguides").href=$("hbrand").href="/"+code+"/index.html";
  translateStatic();fillHints()}
-function fillHints(){$("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter at 3.3 V: TXD → RX0, RXD → TX0, GND → GND. 115200 baud.");
+function fillHints(){$("chint").textContent=L(isMB()?"USB-to-RS-485 adapter on the unit's A/B terminals. Default 9600, 8N1, address 1.":"USB-to-TTL adapter (3.3 V logic): connect only TXD → RX0, RXD → TX0 and GND → GND; leave the adapter's power pin unconnected. 115200 baud.");
  $("cbtn").textContent=L(running&&!demo?"Disconnect":"Connect…");$("demo").textContent=L(demo?"Stop demo":"Demo data");
  if(!running)status("idle",L("Not connected"));else if(demo){stConn=(isMB()?"RS-485":"UART")+" · "+L("demo data");status("ok",stConn)}
  devInfo();mbCount();showPinfo();drawEcho();drawTrend()}
