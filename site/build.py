@@ -192,7 +192,7 @@ def page_html(lang, page, langs_built, root=False):
 {alts}
 {jsonld}
 </head><body>
-<header class="top"><div class="in"><a class="brand" href="index.html"><img src="../logo.svg" alt="Kymopsis"><span>{html.escape(u['brand'])}</span></a>
+<header class="top"><div class="in"><div class="brand"><a class="brand-home" href="{store("/", "logo", page)}" title="Kymopsis.com"><img src="../logo.svg" alt="Kymopsis"></a><a class="brand-sub" href="index.html"><span>{html.escape(u['brand'])}</span></a></div>
 {tnav}<div class="sp"></div><a class="btn shop" href="{store("/", "header", page)}">{html.escape(u["shop"])} ↗</a>
 <select class="lang" aria-label="Language" onchange="try{{localStorage.setItem('kym.lang',this.value)}}catch(e){{}}location.href='../'+this.value+'/{page}.html'">{opts}</select></div></header>
 <div class="wrap"><button class="tocbtn" type="button" onclick="document.body.classList.toggle('tocopen')">{html.escape(u['contents'])}</button>
@@ -283,6 +283,11 @@ def main():
             'web app over USB, open firmware, Home Assistant, ESPHome and JSON guides. No cloud.">'
             '<link rel="canonical" href="https://radar.kymopsis.com/app/">' + APP_LD)
     app = app.replace("</title>", "</title>" + head, 1) if "</title>" in app else app.replace("<head>", "<head>" + head, 1)
+    # hosted copy only: the logo goes to the store, the subtitle to the guides (the firmware app.html is unchanged)
+    app = app.replace('<a class="brand" id="brand" href="/" onclick="if(!HOSTED){go(\'home\');return false}"><img src="/logo.svg" alt="Kymopsis"><span id="brandt">Radar Base</span></a>',
+                      '<div class="brand"><a class="brand-home" href="' + store("/", "logo", "app") + '" title="Kymopsis.com"><img src="/logo.svg" alt="Kymopsis"></a>'
+                      '<a class="brand-sub" id="brand" href="/" onclick="if(!HOSTED){go(\'home\');return false}"><span id="brandt">Radar Base</span></a></div>', 1)
+    app = app.replace("</head>", "<style>.brand a{display:flex;align-items:center;color:inherit;text-decoration:none}.brand a:hover{text-decoration:none}</style></head>", 1)
     (OUT / "app").mkdir(exist_ok=True)
     (OUT / "app" / "index.html").write_text(app, encoding="utf-8")
     shutil.copy(HERE / "site.css", OUT / "site.css")
